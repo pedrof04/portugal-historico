@@ -1,10 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect x="22" y="22" width="468" height="468" rx="70" fill="#123f31"/>
-  <polygon points="270,70 315,92 300,132 320,175 305,220 322,270 308,315 328,365 307,420 285,455 225,445 205,400 218,350 198,300 212,250 195,195 215,150 205,105" fill="#d7b56d"/>
-  <rect x="85" y="415" width="105" height="10" rx="5" fill="#6ea788"/>
-  <rect x="190" y="415" width="170" height="10" rx="5" fill="#d7b56d"/>
-  <circle cx="195" cy="417" r="20" fill="#f4e6b3" stroke="#0d2e24" stroke-width="4"/>
-  <circle cx="257" cy="225" r="22" fill="#f4e6b3" stroke="#0d2e24" stroke-width="5"/>
-  <circle cx="257" cy="225" r="8" fill="#0f3d2e"/>
-  <polygon points="257,263 245,235 269,235" fill="#f4e6b3" stroke="#0d2e24" stroke-width="3"/>
+  <title>Portugal ao longo da história</title>
+  <rect width="512" height="512" rx="112" fill="#14532d"/>
+  <g stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Portugal atual -->
+    <path d="M316 134L334 115L355 104L363 88L340 79L337 57L306 57L291 66L264 62L241 69L234 40L207 49L191 64L206 134L193 191L192 208L180 241L178 253L159 273L160 288L151 320L174 328L185 317L171 342L189 345L197 364L190 390L196 399L197 424L186 468L206 459L235 461L255 472L285 454L278 423L295 386L311 384L291 349L294 325L314 300L297 286L292 264L279 253L310 247L319 216L311 200L321 182L324 149Z" fill="#e0a030" stroke="#e0a030"/>
+    <!-- O reino em 1139 e a sua fronteira sul -->
+    <path d="M316 134L334 115L355 104L363 88L340 79L337 57L306 57L291 66L264 62L241 69L234 40L207 49L191 64L206 134L193 191L192 208L180 241L200 262L204 238L229 236L264 211L262 199L282 186L307 181Z" fill="#fff3cf" stroke="#fff3cf"/>
+    <path d="M180 241L200 262L204 238L229 236L264 211L262 199L282 186L307 181L316 134" fill="none" stroke="#14532d" stroke-width="16"/>
+  </g>
 </svg>
