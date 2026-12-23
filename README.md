@@ -4,27 +4,26 @@
   <img src="public/favicon.svg" alt="Portugal Through Time Icon" width="150" />
 </div>
 
-An interactive web map that shows the territorial evolution of Portugal — from the **Condado Portucalense** (1096) to the present day — through a draggable year slider.
+An interactive web map of Portugal's territorial evolution, from the **presúria of Portucale** (868) to the present day, including the Atlantic islands and the overseas empire.
 
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black&style=for-the-badge)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white&style=for-the-badge)
 ![Leaflet](https://img.shields.io/badge/Leaflet-1.9-199900?logo=leaflet&logoColor=white&style=for-the-badge)
 ![GeoJSON](https://img.shields.io/badge/GeoJSON-Static%20Data-orange?style=for-the-badge)
-![License](https://img.shields.io/badge/License-Educational-lightgrey?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-lightgrey?style=for-the-badge)
 
 ## 🗺️ What it does
 
-Drag the slider and watch the map update to reflect Portugal's borders at different key moments in history, from the birth of the County of Portugal to the modern nation.
-
-Each snapshot includes a short label describing the historical milestone (e.g. the conquest of Lisbon, the end of the Reconquista, etc.).
+Move through 31 key moments and watch the borders change: the Reconquista, the treaties of Badajoz (1267) and Alcanizes (1297), overseas expansion, the loss of Olivença (1801), Brazilian independence, decolonisation and the handover of Macau (1999).
 
 ## ✨ Features
 
-- Interactive Leaflet map with OpenStreetMap tiles
-- Year slider covering key historical milestones (1096 → 2026)
-- GeoJSON borders loaded dynamically per selected year
-- Clean, minimal UI built with plain CSS (no UI framework needed)
-- Fully static — no backend required
+- Timeline with slider, year buttons and automatic playback
+- Mainland, islands and world views
+- Each moment has a short historical explanation
+- Gains and losses highlighted, with the previous mainland border as a dashed line
+- Click any territory for its dates and history
+- Fully static, no backend required
 
 ## 🛠️ Tech Stack
 
@@ -32,38 +31,30 @@ Each snapshot includes a short label describing the historical milestone (e.g. t
 | -------- | --------------------------- |
 | Frontend | React + Vite                |
 | Map      | Leaflet (via react-leaflet) |
-| Data     | Static GeoJSON files        |
+| Data     | Static GeoJSON (mapshaper)  |
 | Styling  | Plain CSS                   |
 
 ## 📂 Project Structure
 
 ```
 portugal-historico/
-├── index.html
-├── vite.config.js
-├── package.json
-├── public/
-│   ├── favicon.svg
-│   ├── favicon.png
-│   └── data/              # Static GeoJSON files, one per historical year
-│       ├── 1096.geojson
-│       ├── 1139.geojson
-│       ├── 1147.geojson
-│       ├── 1189.geojson
-│       ├── 1249.geojson
-│       └── 2026.geojson
-└── src/
-    ├── main.jsx
-    ├── App.jsx
-    ├── index.css
-    └── components/
-        └── MapView.jsx     # Map, slider and fetch logic
+├── public/data/
+│   ├── continente/          # Mainland borders, one GeoJSON per change (generated)
+│   └── ultramar.geojson     # Overseas shapes (generated)
+├── scripts/build-data.mjs   # Generates public/data from open sources
+├── src/
+│   ├── components/          # MapView, HistoryMap, Timeline
+│   └── data/
+│       ├── snapshots.js     # Timeline moments and texts
+│       ├── territories.js   # Overseas territories and their dates
+│       └── useGeoJson.js    # GeoJSON loading and cache
+└── test/data.test.js        # Data consistency tests
 ```
 
 ## 🚀 Getting Started
 
 ```bash
-git clone https://github.com/your-username/portugal-historico.git
+git clone https://github.com/pedrof04/portugal-historico.git
 cd portugal-historico
 npm install
 npm run dev
@@ -71,19 +62,47 @@ npm run dev
 
 Open `http://localhost:5173` in your browser.
 
+Other commands: `npm test` checks the data, and `npm run build:data` regenerates the GeoJSON files (downloads about 135 MB the first time).
+
 ## ⚠️ A note on historical accuracy
 
-The borders for **1096, 1139, 1147 and 1189** are **illustrative and simplified**, hand-drawn based on well-known Reconquista milestones (foundation of the county, proclamation of the kingdom, conquest of Lisbon, southward expansion). They are not historically precise geometries. The borders for **1249** (end of the Reconquista) and **2026** use Portugal's real, current outline, sourced from a free open dataset.
+- **Before 1297**, mainland borders are **approximations**, built by merging present-day municipalities according to which towns were held at the time. Medieval frontiers were shifting zones, not lines, and sources disagree on some dates.
+- **From 1297**, the mainland uses today's official limits, plus Olivença until 1801. Small later adjustments (such as the 1864 Treaty of Lisbon and the Couto Misto) are not shown.
+- **Overseas**, points mark cities, forts and trading posts. Areas use modern borders and do not imply effective control of the interior. The Brazilian coastal strip is schematic. The list covers the main possessions, not all of them.
 
-More accurate historical boundary data can be sourced from providers like [Euratlas](https://www.euratlas.com/), or hand-drawn in tools like QGIS / geojson.io.
+## 📚 Sources
+
+- Mainland and islands: [CAOP, Direção-Geral do Território](https://www.dgterritorio.gov.pt/), via [nmota/caop_GeoJSON](https://github.com/nmota/caop_GeoJSON)
+- Olivença: Instituto Geográfico Nacional (CC BY 4.0), via [geoBoundaries](https://www.geoboundaries.org/)
+- Overseas shapes: [Natural Earth](https://www.naturalearthdata.com/) (public domain)
+- Base map: [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
+
+**Formation of the kingdom and mainland borders**
+
+- [Portugal in the Reconquista](https://en.wikipedia.org/wiki/Portugal_in_the_Reconquista)
+- [Timeline of Portuguese history (First Dynasty)](https://en.wikipedia.org/wiki/Timeline_of_Portuguese_history_(First_Dynasty)) and [(Second County)](https://en.wikipedia.org/wiki/Timeline_of_Portuguese_history_(Second_County))
+- [Condado Portucalense](https://www.infopedia.pt/$condado-portucalense) (Infopédia)
+- [Treaty of Badajoz (1267)](https://en.wikipedia.org/wiki/Treaty_of_Badajoz_(1267))
+- Treaty of Alcanizes (1297): [Wikipedia](https://en.wikipedia.org/wiki/Treaty_of_Alca%C3%B1ices), [Hispanopedia](https://es.hispanopedia.com/wiki/Tratado_de_Alca%C3%B1ices)
+- [Olivenza](https://en.wikipedia.org/wiki/Olivenza) and [Treaty of Badajoz (1801)](https://en.wikipedia.org/wiki/Treaty_of_Badajoz_(1801))
+
+**Overseas**
+
+- [Evolution of the Portuguese Empire](https://en.wikipedia.org/wiki/Evolution_of_the_Portuguese_Empire)
+- [Treaty of Lisbon (1668)](https://en.wikipedia.org/wiki/Treaty_of_Lisbon_(1668)) and [Marriage Treaty (1661)](https://en.wikipedia.org/wiki/Marriage_Treaty)
+- [Dutch Brazil](https://en.wikipedia.org/wiki/Dutch_Brazil), [Treaty of Madrid (1750)](https://en.wikipedia.org/wiki/Treaty_of_Madrid_(13_January_1750)) and [Cisplatina](https://en.wikipedia.org/wiki/Cisplatina)
+- [Colónia do Sacramento](https://www.infopedia.pt/artigos/$colonia-do-sacramento) (Infopédia)
+- [Anglo-Portuguese Treaty of 1891](https://en.wikipedia.org/wiki/Anglo-Portuguese_Treaty_of_1891) and [Kionga Triangle](https://en.wikipedia.org/wiki/Kionga_Triangle)
+- [Independência das Colónias Portuguesas em África](https://www.infopedia.pt/$independencia-das-colonias-portuguesas-em) (Infopédia)
+
+Some dates for minor outposts (such as Safim, Mazagão, Cacheu, and Sena and Tete) have not been checked against a source yet.
 
 ## 🧭 Roadmap
 
-- [ ] Add more key years (Aljubarrota 1385, Iberian Union 1580, Restoration 1640, Brazilian independence 1822, Republic 1910, Carnation Revolution 1974)
-- [ ] Replace illustrative borders with more historically accurate data
-- [ ] Add popups with historical facts when clicking a region
-- [ ] Add smooth transition animation between years
+- [ ] Review dates and borders against academic sources
+- [ ] Show the 1864 border adjustments
+- [ ] English version of the interface
 
 ## 📄 License
 
-This project is for educational purposes. Map tiles © OpenStreetMap contributors.
+Released under the [MIT License](LICENSE). Made for educational purposes. Map data and tiles belong to their respective sources, listed above.

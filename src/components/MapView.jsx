@@ -1,70 +1,109 @@
-import { useState, useEffect } from 'react';
-import { MapContainer, TileLayer, GeoJSON } from 'react-leaflet';
-import 'leaflet/dist/leaflet.css';
+import { useEffect, useMemo, useState } from 'react';
+import { SNAPSHOTS } from '../data/snapshots.js';
+import { territoriesAt } from '../data/territories.js';
+import HistoryMap, { VIEWS } from './HistoryMap.jsx';
+import Timeline from './Timeline.jsx';
 
-const YEARS = [1096, 1139, 1147, 1189, 1249, 2026];
-
-const LABELS = {
-  1096: 'Condado Portucalense',
-  1139: 'Proclamação do Reino de Portugal',
-  1147: 'Conquista de Lisboa',
-  1189: 'Avanço sobre o Alentejo',
-  1249: 'Fim da Reconquista (conquista do Algarve)',
-  2026: 'Portugal atual',
-};
+const PLAY_INTERVAL_MS = 4000;
+const GROUPS = [
+  ['novo', 'Novos'],
+  ['perdido', 'Perdidos'],
+  ['mantido', 'Mantidos'],
+];
 
 export default function MapView() {
-  const [yearIndex, setYearIndex] = useState(0);
-  const [geoData, setGeoData] = useState(null);
-  const year = YEARS[yearIndex];
+  const [index, setIndex] = useState(0);
+  const [view, setView] = useState(SNAPSHOTS[0].vista);
+  const [playing, setPlaying] = useState(false);
+
+  const snapshot = SNAPSHOTS[index];
+  const previous = SNAPSHOTS[index - 1];
+  const territories = useMemo(
+    () => territoriesAt(snapshot.year, previous?.year),
+    [snapshot, previous],
+  );
+
+  const goTo = (next) => {
+    setIndex(next);
+    setView(SNAPSHOTS[next].vista);
+  };
 
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}data/${year}.geojson`)
-      .then((res) => res.json())
-      .then(setGeoData)
-      .catch(() => setGeoData(null));
-  }, [year]);
+    if (!playing) return undefined;
+    if (index === SNAPSHOTS.length - 1) {
+      setPlaying(false);
+      return undefined;
+    }
+    const timer = setTimeout(() => goTo(index + 1), PLAY_INTERVAL_MS);
+    return () => clearTimeout(timer);
+  }, [playing, index]);
+
+  const togglePlay = () => {
+    if (!playing && index === SNAPSHOTS.length - 1) goTo(0);
+    setPlaying(!playing);
+  };
 
   return (
-    <div>
-      <div className="year-display">{year} — {LABELS[year]}</div>
-      <div className="note">
-        Fronteiras de {year < 2026 ? '1096-1249' : '2026'} são ilustrativas/simplificadas para fins educativos.
+    <main>
+      <header className="moment" aria-live={playing ? 'off' : 'polite'}>
+        <h2 className="year-display">
+          {snapshot.year} — {snapshot.label}
+        </h2>
+        <p className="moment-text">{snapshot.text}</p>
+      </header>
+
+      <Timeline
+        snapshots={SNAPSHOTS}
+        index={index}
+        onChange={(next) => {
+          setPlaying(false);
+          goTo(next);
+        }}
+        playing={playing}
+        onTogglePlay={togglePlay}
+      />
+
+      <div className="views" role="group" aria-label="Enquadramento do mapa">
+        {Object.entries(VIEWS).map(([id, { label }]) => (
+          <button type="button" key={id} aria-pressed={view === id} onClick={() => setView(id)}>
+            {label}
+          </button>
+        ))}
       </div>
 
-      <MapContainer
-        center={[39.7, -8]}
-        zoom={6}
-        style={{ height: '550px', width: '100%', borderRadius: '8px' }}
-      >
-        <TileLayer
-          attribution='&copy; OpenStreetMap contributors'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />
-        {geoData && (
-          <GeoJSON
-            key={year}
-            data={geoData}
-            style={{ color: '#006600', weight: 2, fillColor: '#66bb66', fillOpacity: 0.35 }}
-          />
-        )}
-      </MapContainer>
+      <HistoryMap snapshot={snapshot} previous={previous} territories={territories} view={view} />
 
-      <div className="slider-wrapper">
-        <input
-          type="range"
-          min={0}
-          max={YEARS.length - 1}
-          step={1}
-          value={yearIndex}
-          onChange={(e) => setYearIndex(Number(e.target.value))}
-        />
-        <div className="slider-labels">
-          {YEARS.map((y) => (
-            <span key={y}>{y}</span>
-          ))}
-        </div>
-      </div>
-    </div>
+      <ul className="legend">
+        <li><span className="swatch mantido" /> Território português</li>
+        <li><span className="swatch novo" /> Novo no ultramar</li>
+        <li><span className="swatch perdido" /> Perdido no ultramar</li>
+        <li><span className="swatch antes" /> Fronteira continental anterior</li>
+      </ul>
+
+      {territories.length > 0 && (
+        <section className="territories">
+          <h3>Fora do continente em {snapshot.year}</h3>
+          <dl>
+            {GROUPS.map(([status, title]) => {
+              const names = territories.filter((t) => t.status === status).map((t) => t.name);
+              return (
+                names.length > 0 && (
+                  <div key={status}>
+                    <dt className={status}>{title}</dt>
+                    <dd>{names.join(', ')}</dd>
+                  </div>
+                )
+              );
+            })}
+          </dl>
+        </section>
+      )}
+
+      <p className="note">
+        {snapshot.year < 1297
+          ? 'Fronteira aproximada, reconstruída a partir dos concelhos atuais. Na Idade Média os limites eram zonas instáveis, não linhas.'
+          : 'Fronteira continental baseada nos limites oficiais atuais. No ultramar, os limites são aproximados e os pontos assinalam cidades, fortalezas e feitorias.'}
+      </p>
+    </main>
   );
 }

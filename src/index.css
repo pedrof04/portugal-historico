@@ -1,41 +1,204 @@
+:root {
+  --verde: #1b7a3d;
+  --azul: #1d5fbf;
+  --vermelho: #c0392b;
+}
+
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
   background: #f5f5f0;
+  color: #222;
 }
 
 .app-container {
-  max-width: 900px;
+  max-width: 1000px;
   margin: 0 auto;
   padding: 20px;
 }
 
-.year-display {
+h1 {
   text-align: center;
-  font-size: 1.8rem;
+  margin: 0 0 12px;
+}
+
+.moment {
+  text-align: center;
+  min-height: 7.5rem;
+}
+
+.year-display {
+  font-size: 1.6rem;
+  font-weight: 500;
   color: #2c5f2d;
+  margin: 0 0 6px;
+}
+
+.moment-text {
+  max-width: 70ch;
+  margin: 0 auto 12px;
+  line-height: 1.45;
+}
+
+button {
+  font: inherit;
+  padding: 6px 12px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--verde);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+button[aria-pressed='true'],
+button[aria-current='step'] {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: #fff;
+}
+
+.timeline-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.timeline-controls input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--verde);
+}
+
+.play {
+  min-width: 7rem;
+}
+
+.years {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin: 10px 0;
+}
+
+.years button {
+  padding: 3px 7px;
+  font-size: 0.8rem;
+}
+
+.views {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
   margin-bottom: 10px;
 }
+
+.map {
+  width: 100%;
+  height: min(600px, 65vh);
+  border-radius: 8px;
+}
+
+/* Sobrepõe os mosaicos 1px para evitar linhas brancas em zoom fracionário.
+   O Leaflet usa plus-lighter, que tornaria a sobreposição visível. */
+.map.leaflet-container .leaflet-tile {
+  width: 257px !important;
+  height: 257px !important;
+  mix-blend-mode: normal;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  list-style: none;
+  margin: 10px 0;
+  padding: 0;
+  font-size: 0.85rem;
+}
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  vertical-align: -1px;
+}
+
+.swatch.mantido { background: var(--verde); }
+.swatch.novo { background: var(--azul); }
+.swatch.perdido { background: var(--vermelho); }
+.swatch.antes {
+  width: 18px;
+  height: 0;
+  border-top: 2px dashed var(--vermelho);
+  border-radius: 0;
+  vertical-align: 4px;
+}
+
+.territories h3 {
+  font-size: 1rem;
+  margin: 16px 0 6px;
+}
+
+.territories dl {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.territories dl > div {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.territories dt {
+  flex: 0 0 5.5rem;
+  font-weight: 600;
+}
+
+.territories dd {
+  margin: 0;
+}
+
+dt.mantido { color: var(--verde); }
+dt.novo { color: var(--azul); }
+dt.perdido { color: var(--vermelho); }
 
 .note {
   text-align: center;
   font-size: 0.85rem;
-  color: #888;
-  margin-bottom: 15px;
+  color: #666;
 }
 
-.slider-wrapper {
-  margin-top: 15px;
+.error {
+  text-align: center;
+  color: #b00020;
+  margin-bottom: 10px;
 }
 
-.slider-labels {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.8rem;
-  color: #555;
-  margin-top: 5px;
-}
-
-input[type="range"] {
-  width: 100%;
+@media (max-width: 600px) {
+  .app-container { padding: 12px; }
+  h1 { font-size: 1.5rem; }
+  .year-display { font-size: 1.25rem; }
+  .moment { min-height: 11rem; }
+  .years {
+    position: relative;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .views button { font-size: 0.9rem; }
 }
