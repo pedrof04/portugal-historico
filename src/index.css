@@ -221,6 +221,13 @@ h1 {
   }
 }
 
+/* A hifenização (segundo o idioma da página) evita espaços largos entre palavras. */
+.moment-text,
+.note {
+  text-align: justify;
+  hyphens: auto;
+}
+
 /* ---- Linha do tempo ---- */
 
 .timeline-controls {
