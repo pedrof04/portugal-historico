@@ -13,14 +13,14 @@ const BOUNDS = {
 };
 
 const LABEL_OFFSET = { right: [8, 0], top: [0, -8], bottom: [0, 8] };
-const COLORS = { mantido: '#1b7a3d', novo: '#1d5fbf', perdido: '#c0392b', evento: '#d18a00' };
-const MAINLAND_STYLE = { color: '#0b5a2a', weight: 2, fillColor: '#3fa564', fillOpacity: 0.4 };
-const PREVIOUS_STYLE = { color: '#c0392b', weight: 2, dashArray: '5 5', fill: false };
+
+// As cores vêm das classes em index.css, para acompanharem o tema.
+const MAINLAND_STYLE = { className: 'area continente', weight: 2, fillOpacity: 0.4 };
+const PREVIOUS_STYLE = { className: 'fronteira-anterior', weight: 2, dashArray: '5 5', fill: false };
 
 const territoryStyle = (status) => ({
-  color: COLORS[status],
+  className: `area ${status}`,
   weight: 1.5,
-  fillColor: COLORS[status],
   fillOpacity: status === 'perdido' ? 0.2 : 0.4,
   dashArray: status === 'perdido' ? '4 4' : undefined,
 });
@@ -64,7 +64,7 @@ export default function HistoryMap({ snapshot, previous, territories, view }) {
   const failed = mainland.error || overseas.error;
 
   return (
-    <>
+    <div className="map-frame">
       {failed && (
         <div className="error" role="alert">
           {strings.loadError(snapshot.year)}
@@ -96,7 +96,7 @@ export default function HistoryMap({ snapshot, previous, territories, view }) {
             pane="markerPane"
             center={lugar.at}
             radius={7}
-            pathOptions={{ color: '#fff', weight: 2, fillColor: COLORS[lugar.status], fillOpacity: 1 }}
+            pathOptions={{ className: `ponto ${lugar.status}`, weight: 2, fillOpacity: 1 }}
           >
             <Tooltip permanent direction={lugar.etiqueta ?? 'right'} offset={LABEL_OFFSET[lugar.etiqueta ?? 'right']}>
               {lugar.name}
@@ -126,7 +126,7 @@ export default function HistoryMap({ snapshot, previous, territories, view }) {
                 key={`${t.id}-${t.status}`}
                 center={t.at}
                 radius={5}
-                pathOptions={{ ...territoryStyle(t.status), color: '#fff', fillOpacity: 1, dashArray: undefined }}
+                pathOptions={{ className: `ponto ${t.status}`, weight: 1.5, fillOpacity: 1 }}
               >
                 <Tooltip>{t.name}</Tooltip>
                 <TerritoryPopup territory={t} />
@@ -134,6 +134,6 @@ export default function HistoryMap({ snapshot, previous, territories, view }) {
             ),
         )}
       </MapContainer>
-    </>
+    </div>
   );
 }

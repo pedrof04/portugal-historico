@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="description" content="Mapa interativo da evolução territorial de Portugal, do Condado Portucalense (1096) à atualidade." />
+    <script>
+      // Aplica o tema antes de desenhar a página (ver src/theme.js).
+      (function () {
+        var tema = null;
+        try { tema = localStorage.getItem('tema'); } catch (e) {}
+        if (tema !== 'dark' && tema !== 'light') {
+          tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = tema;
+      })();
+    </script>
     <title>Portugal Histórico</title>
   </head>
   <body>

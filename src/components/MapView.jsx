@@ -47,13 +47,23 @@ export default function MapView() {
   };
 
   return (
-    <main>
+    <main className="layout">
       <header className="moment" aria-live={playing ? 'off' : 'polite'}>
-        <h2 className="year-display">
-          {snapshot.year} — {snapshot.label}
-        </h2>
+        <p className="year">{snapshot.year}</p>
+        <h2>{snapshot.label}</h2>
         <p className="moment-text">{snapshot.text}</p>
       </header>
+
+      <div className="map-area">
+        <div className="segmented views" role="group" aria-label={t.framing}>
+          {views.map((id) => (
+            <button type="button" key={id} aria-pressed={view === id} onClick={() => setView(id)}>
+              {t.views[id]}
+            </button>
+          ))}
+        </div>
+        <HistoryMap snapshot={snapshot} previous={previous} territories={territories} view={view} />
+      </div>
 
       <Timeline
         snapshots={snapshots}
@@ -66,46 +76,38 @@ export default function MapView() {
         onTogglePlay={togglePlay}
       />
 
-      <div className="views" role="group" aria-label={t.framing}>
-        {views.map((id) => (
-          <button type="button" key={id} aria-pressed={view === id} onClick={() => setView(id)}>
-            {t.views[id]}
-          </button>
-        ))}
+      <div className="details" tabIndex={0} role="region" aria-label={t.details}>
+        <ul className="legend">
+          {LEGEND.map((id) => (
+            <li key={id}>
+              <span className={`swatch ${id}`} /> {t.legend[id]}
+            </li>
+          ))}
+        </ul>
+
+        {territories.length > 0 && (
+          <section className="territories">
+            <h3>{t.outside(snapshot.year)}</h3>
+            <dl>
+              {GROUPS.map((status) => {
+                const names = territories.filter((item) => item.status === status).map((item) => item.name);
+                return (
+                  names.length > 0 && (
+                    <div key={status}>
+                      <dt className={status}>
+                        {t.groups[status]} ({names.length})
+                      </dt>
+                      <dd>{names.join(', ')}</dd>
+                    </div>
+                  )
+                );
+              })}
+            </dl>
+          </section>
+        )}
+
+        <p className="note">{snapshot.year < 1297 ? t.medievalNote : t.modernNote}</p>
       </div>
-
-      <HistoryMap snapshot={snapshot} previous={previous} territories={territories} view={view} />
-
-      <ul className="legend">
-        {LEGEND.map((id) => (
-          <li key={id}>
-            <span className={`swatch ${id}`} /> {t.legend[id]}
-          </li>
-        ))}
-      </ul>
-
-      {territories.length > 0 && (
-        <section className="territories">
-          <h3>{t.outside(snapshot.year)}</h3>
-          <dl>
-            {GROUPS.map((status) => {
-              const names = territories.filter((item) => item.status === status).map((item) => item.name);
-              return (
-                names.length > 0 && (
-                  <div key={status}>
-                    <dt className={status}>{t.groups[status]}</dt>
-                    <dd>{names.join(', ')}</dd>
-                  </div>
-                )
-              );
-            })}
-          </dl>
-        </section>
-      )}
-
-      <p className="note">
-        {snapshot.year < 1297 ? t.medievalNote : t.modernNote}
-      </p>
     </main>
   );
 }

@@ -1,69 +1,73 @@
 :root {
+  color-scheme: light;
+  --fundo: #f4f5f0;
+  --superficie: #ffffff;
+  --texto: #1d241f;
+  --texto-suave: #59645d;
+  --linha: #d5dad3;
+  --destaque: #1b7a3d;
+  --sobre-destaque: #ffffff;
   --verde: #1b7a3d;
+  --verde-linha: #0b5a2a;
   --azul: #1d5fbf;
   --vermelho: #c0392b;
+  --ouro: #d18a00;
+  --erro: #b00020;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --fundo: #101512;
+  --superficie: #19211c;
+  --texto: #e7ece8;
+  --texto-suave: #a3b1a8;
+  --linha: #344039;
+  --destaque: #57c785;
+  --sobre-destaque: #07170d;
+  --verde: #57c785;
+  --verde-linha: #7fe0a6;
+  --azul: #74abff;
+  --vermelho: #ff8373;
+  --ouro: #f2b544;
+  --erro: #ff9b8f;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
-  background: #f5f5f0;
-  color: #222;
+  background: var(--fundo);
+  color: var(--texto);
 }
 
 .app-container {
-  max-width: 1000px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 16px 20px;
 }
 
-h1 {
-  text-align: center;
-  margin: 0 0 12px;
-}
-
-.languages {
-  display: flex;
-  justify-content: flex-end;
-  gap: 4px;
-  margin-bottom: 8px;
-}
-
-.languages button {
-  padding: 3px 8px;
-  font-size: 0.8rem;
-}
-
-.moment {
-  text-align: center;
-  min-height: 7.5rem;
-}
-
-.year-display {
-  font-size: 1.6rem;
-  font-weight: 500;
-  color: #2c5f2d;
-  margin: 0 0 6px;
-}
-
-.moment-text {
-  max-width: 70ch;
-  margin: 0 auto 12px;
-  line-height: 1.45;
-}
+/* ---- Botões ---- */
 
 button {
   font: inherit;
   padding: 6px 12px;
-  border: 1px solid #bbb;
-  border-radius: 6px;
-  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  background: var(--superficie);
   color: inherit;
   cursor: pointer;
 }
 
 button:hover:not(:disabled) {
-  border-color: var(--verde);
+  border-color: var(--destaque);
+}
+
+:focus-visible {
+  outline: 2px solid var(--destaque);
+  outline-offset: 2px;
 }
 
 button:disabled {
@@ -71,12 +75,153 @@ button:disabled {
   cursor: default;
 }
 
+button.primary,
 button[aria-pressed='true'],
 button[aria-current='step'] {
-  background: var(--verde);
-  border-color: var(--verde);
-  color: #fff;
+  background: var(--destaque);
+  border-color: var(--destaque);
+  color: var(--sobre-destaque);
 }
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.icon-button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.segmented {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  background: var(--superficie);
+}
+
+.segmented button {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 7px;
+  font-size: 0.85rem;
+}
+
+.segmented button:hover:not([aria-pressed='true']) {
+  background: var(--fundo);
+}
+
+/* ---- Estrutura ---- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+h1 {
+  flex: 1;
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+/* Telemóvel: texto, mapa, linha do tempo e detalhes, em coluna. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.year {
+  margin: 0;
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--destaque);
+  font-variant-numeric: tabular-nums;
+}
+
+.moment h2 {
+  margin: 6px 0 8px;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.moment-text {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.views {
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.map-frame {
+  position: relative;
+}
+
+.map {
+  width: 100%;
+  height: 58vh;
+  min-height: 320px;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+}
+
+/* Computador: mapa em destaque, com o texto e os detalhes num painel ao lado. */
+@media (min-width: 900px) {
+  .layout {
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) 340px;
+    grid-template-areas:
+      'mapa momento'
+      'mapa detalhes'
+      'tempo tempo';
+    column-gap: 24px;
+  }
+
+  .moment { grid-area: momento; }
+  .timeline { grid-area: tempo; }
+
+  .map-area {
+    grid-area: mapa;
+    position: relative;
+  }
+
+  /* Ocupa o espaço que sobra ao lado do mapa, sem o fazer crescer. */
+  .details {
+    grid-area: detalhes;
+    height: 0;
+    min-height: 100%;
+    overflow-y: auto;
+  }
+
+  .views {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+    margin: 0;
+  }
+
+  .map {
+    height: clamp(420px, calc(100vh - 190px), 900px);
+  }
+}
+
+/* ---- Linha do tempo ---- */
 
 .timeline-controls {
   display: flex;
@@ -87,7 +232,7 @@ button[aria-current='step'] {
 .timeline-controls input {
   flex: 1;
   min-width: 0;
-  accent-color: var(--verde);
+  accent-color: var(--destaque);
 }
 
 .play {
@@ -95,47 +240,33 @@ button[aria-current='step'] {
 }
 
 .years {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
   gap: 4px;
-  margin: 10px 0;
+  margin-top: 10px;
+  padding: 3px 3px 8px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--linha) transparent;
 }
 
 .years button {
-  padding: 3px 7px;
-  font-size: 0.8rem;
+  flex: none;
+  padding: 4px 9px;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
 }
 
-.views {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  margin-bottom: 10px;
-}
-
-.map {
-  width: 100%;
-  height: min(600px, 65vh);
-  border-radius: 8px;
-}
-
-/* Sobrepõe os mosaicos 1px para evitar linhas brancas em zoom fracionário.
-   O Leaflet usa plus-lighter, que tornaria a sobreposição visível. */
-.map.leaflet-container .leaflet-tile {
-  width: 257px !important;
-  height: 257px !important;
-  mix-blend-mode: normal;
-}
+/* ---- Legenda e territórios ---- */
 
 .legend {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px 18px;
+  display: grid;
+  gap: 6px;
   list-style: none;
-  margin: 10px 0;
-  padding: 0;
+  margin: 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--linha);
+  border-bottom: 1px solid var(--linha);
   font-size: 0.85rem;
 }
 
@@ -143,6 +274,7 @@ button[aria-current='step'] {
   display: inline-block;
   width: 12px;
   height: 12px;
+  margin: 0 6px 0 3px;
   border-radius: 3px;
   vertical-align: -1px;
 }
@@ -153,30 +285,28 @@ button[aria-current='step'] {
 .swatch.antes {
   width: 18px;
   height: 0;
+  margin: 0 3px 0 0;
   border-top: 2px dashed var(--vermelho);
   border-radius: 0;
   vertical-align: 4px;
 }
 
 .territories h3 {
-  font-size: 1rem;
-  margin: 16px 0 6px;
+  margin: 14px 0 8px;
+  font-size: 0.95rem;
 }
 
 .territories dl {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.45;
+  font-size: 0.88rem;
+  line-height: 1.5;
 }
 
 .territories dl > div {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 4px;
+  margin-bottom: 10px;
 }
 
 .territories dt {
-  flex: 0 0 5.5rem;
   font-weight: 600;
 }
 
@@ -189,28 +319,93 @@ dt.novo { color: var(--azul); }
 dt.perdido { color: var(--vermelho); }
 
 .note {
-  text-align: center;
-  font-size: 0.85rem;
-  color: #666;
+  margin: 14px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--texto-suave);
 }
 
 .error {
-  text-align: center;
-  color: #b00020;
-  margin-bottom: 10px;
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  z-index: 1000;
+  translate: -50%;
+  padding: 8px 14px;
+  border: 1px solid var(--erro);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--erro);
 }
+
+/* ---- Mapa ---- */
+
+.map .area { stroke: var(--verde); fill: var(--verde); }
+.map .continente { stroke: var(--verde-linha); }
+.map .fronteira-anterior { stroke: var(--vermelho); }
+.map .ponto { stroke: #fff; fill: var(--verde); }
+.map .novo { fill: var(--azul); }
+.map .perdido { fill: var(--vermelho); }
+.map .evento { fill: var(--ouro); }
+.map .area.novo { stroke: var(--azul); }
+.map .area.perdido { stroke: var(--vermelho); }
+[data-theme='dark'] .map .ponto { stroke: #0c110e; }
+
+/* Sobrepõe os mosaicos 1px para evitar linhas brancas em zoom fracionário.
+   O Leaflet usa plus-lighter, que tornaria a sobreposição visível. */
+.map.leaflet-container .leaflet-tile {
+  width: 257px !important;
+  height: 257px !important;
+  mix-blend-mode: normal;
+}
+
+/* O OpenStreetMap só tem mosaicos claros: escurecem-se por filtro. */
+[data-theme='dark'] .map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.85) saturate(0.6);
+}
+
+.map.leaflet-container {
+  background: var(--superficie);
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.map .leaflet-popup-content-wrapper,
+.map .leaflet-popup-tip,
+.map .leaflet-tooltip {
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+.map .leaflet-tooltip { border-color: var(--linha); }
+.map .leaflet-tooltip-top::before { border-top-color: var(--superficie); }
+.map .leaflet-tooltip-bottom::before { border-bottom-color: var(--superficie); }
+.map .leaflet-tooltip-left::before { border-left-color: var(--superficie); }
+.map .leaflet-tooltip-right::before { border-right-color: var(--superficie); }
+
+.map .leaflet-popup-content {
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.map .leaflet-bar a {
+  background: var(--superficie);
+  border-color: var(--linha);
+  color: var(--texto);
+}
+
+.map .leaflet-bar a.leaflet-disabled { color: var(--texto-suave); opacity: 0.6; }
+
+.map .leaflet-control-attribution {
+  background: color-mix(in srgb, var(--superficie) 85%, transparent);
+  color: var(--texto-suave);
+}
+
+.map .leaflet-control-attribution a { color: var(--destaque); }
 
 @media (max-width: 600px) {
   .app-container { padding: 12px; }
-  h1 { font-size: 1.5rem; }
-  .year-display { font-size: 1.25rem; }
-  .moment { min-height: 11rem; }
-  .years {
-    position: relative;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    overflow-x: auto;
-    padding-bottom: 6px;
-  }
-  .views button { font-size: 0.9rem; }
+  h1 { font-size: 1.1rem; }
+  .year { font-size: 2.1rem; }
+  .views button { flex: 1; padding: 6px; font-size: 0.8rem; }
 }

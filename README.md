@@ -24,6 +24,7 @@ Move through 33 key moments and watch the borders change: the battle of São Mam
 - Gains and losses highlighted, with the previous mainland border as a dashed line
 - Click any territory for its dates and history
 - Portuguese and English interface
+- Light and dark themes, following the system until you choose one
 - Fully static, no backend required
 
 ## 🛠️ Tech Stack
@@ -45,6 +46,7 @@ portugal-historico/
 ├── scripts/build-data.mjs   # Generates public/data from open sources
 ├── src/
 │   ├── i18n.js              # Interface strings and language choice
+│   ├── theme.js             # Light and dark theme
 │   ├── components/          # MapView, HistoryMap, Timeline
 │   └── data/
 │       ├── snapshots.js     # Timeline moments and texts

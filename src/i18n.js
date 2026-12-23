@@ -7,6 +7,8 @@ export const STRINGS = {
   pt: {
     title: 'Portugal ao Longo da História',
     language: 'Idioma',
+    useDark: 'Mudar para o tema escuro',
+    useLight: 'Mudar para o tema claro',
     timeline: 'Linha do tempo',
     previous: 'Momento anterior',
     next: 'Momento seguinte',
@@ -14,6 +16,7 @@ export const STRINGS = {
     pause: 'Pausar',
     year: 'Ano',
     framing: 'Enquadramento do mapa',
+    details: 'Legenda e territórios',
     views: { continente: 'Continente', ilhas: 'Com as ilhas', imperio: 'Mundo', raia: 'Fronteira de 1864' },
     legend: {
       mantido: 'Território português',
@@ -33,6 +36,8 @@ export const STRINGS = {
   en: {
     title: 'Portugal Through Time',
     language: 'Language',
+    useDark: 'Switch to dark theme',
+    useLight: 'Switch to light theme',
     timeline: 'Timeline',
     previous: 'Previous moment',
     next: 'Next moment',
@@ -40,6 +45,7 @@ export const STRINGS = {
     pause: 'Pause',
     year: 'Year',
     framing: 'Map view',
+    details: 'Legend and territories',
     views: { continente: 'Mainland', ilhas: 'With the islands', imperio: 'World', raia: '1864 border' },
     legend: {
       mantido: 'Portuguese territory',

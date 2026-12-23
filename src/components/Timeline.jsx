@@ -16,19 +16,20 @@ export default function Timeline({ snapshots, index, onChange, playing, onToggle
   return (
     <nav className="timeline" aria-label={t.timeline}>
       <div className="timeline-controls">
-        <button type="button" onClick={() => onChange(index - 1)} disabled={index === 0} aria-label={t.previous}>
-          ◀
+        <button type="button" className="icon-button" onClick={() => onChange(index - 1)} disabled={index === 0} aria-label={t.previous}>
+          ‹
         </button>
-        <button type="button" className="play" onClick={onTogglePlay}>
+        <button type="button" className="play primary" onClick={onTogglePlay}>
           {playing ? t.pause : t.play}
         </button>
         <button
           type="button"
+          className="icon-button"
           onClick={() => onChange(index + 1)}
           disabled={index === snapshots.length - 1}
           aria-label={t.next}
         >
-          ▶
+          ›
         </button>
         <input
           type="range"
