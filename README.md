@@ -1,7 +1,7 @@
 # 🇵🇹 Portugal Through Time
 
 <div align="center">
-  <img src="public/favicon.svg" alt="Portugal Through Time Icon" width="150" />
+  <img src="public/icon.svg" alt="Portugal Through Time Icon" width="150" />
 </div>
 
 An interactive web map of Portugal's territorial evolution, from the **presúria of Portucale** (868) to the present day, including the Atlantic islands and the overseas empire.
