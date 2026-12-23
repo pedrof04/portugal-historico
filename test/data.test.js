@@ -33,6 +33,11 @@ test('os territórios são coerentes', () => {
   }
 });
 
+test('as áreas assinaladas têm geometria', () => {
+  const ids = read('couto-misto.geojson').features.map((f) => f.properties.id);
+  assert.deepEqual(SNAPSHOTS.flatMap((s) => s.areas ?? []).map((a) => a.id), ids);
+});
+
 test('ganhos e perdas em momentos conhecidos', () => {
   assert.deepEqual(names(1415, 1297, 'novo'), ['ceuta']);
   assert.ok(names(1630, 1580, 'perdido').includes('brasil-pernambuco'));
@@ -53,5 +58,6 @@ test('tudo tem tradução inglesa', () => {
   assert.deepEqual(Object.keys(TERRITORIES_EN).sort(), TERRITORIES.map((t) => t.id).sort());
   for (const [year, [label, text]] of Object.entries(SNAPSHOTS_EN)) assert.ok(label && text, year);
   for (const t of TERRITORIES) assert.equal(Boolean(TERRITORIES_EN[t.id][1]), Boolean(t.note), `nota de ${t.id}`);
+  for (const a of SNAPSHOTS.flatMap((s) => s.areas ?? [])) assert.ok(a.nameEn && a.noteEn, a.id);
   for (const l of SNAPSHOTS.flatMap((s) => s.lugares ?? [])) assert.equal(Boolean(l.noteEn), Boolean(l.note), l.name);
 });

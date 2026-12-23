@@ -3,6 +3,7 @@
 // - CAOP (Direção-Geral do Território), via github.com/nmota/caop_GeoJSON
 // - Municípios espanhóis (IGN, CC BY 4.0), via geoBoundaries — só para Olivença
 // - Natural Earth (domínio público) — territórios ultramarinos
+// - OpenHistoricalMap (CC0) — Couto Misto
 //
 // As fronteiras medievais são obtidas pela união de concelhos atuais: seguem
 // limites reais, mas continuam a ser uma aproximação (ver README).
@@ -27,6 +28,8 @@ const SOURCES = {
   paises: `${NATURAL_EARTH}/ne_10m_admin_0_countries.geojson`,
   estados: `${NATURAL_EARTH}/ne_10m_admin_1_states_provinces.geojson`,
   costa: `${NATURAL_EARTH}/ne_50m_coastline.geojson`,
+  // Relação 2835764: Couto Misto, até 1868 (JSON do Overpass, não GeoJSON)
+  coutoMisto: `https://overpass-api.openhistoricalmap.org/api/interpreter?data=${encodeURIComponent('[out:json];rel(2835764);out geom;')}`,
 };
 
 async function load(name) {
@@ -197,7 +200,53 @@ async function buildOverseas() {
   await writeFile(new URL('ultramar.geojson', OUT), JSON.stringify(collection(features)));
 }
 
+// ---------------------------------------------------------------- Couto Misto
+
+/** Junta os segmentos de uma relação OSM num anel fechado. */
+function closeRing(ways) {
+  const same = (a, b) => a[0] === b[0] && a[1] === b[1];
+  const pending = ways.slice(1);
+  const ring = [...ways[0]];
+  while (pending.length) {
+    const end = ring.at(-1);
+    const i = pending.findIndex((w) => same(w[0], end) || same(w.at(-1), end));
+    if (i < 0) throw new Error('Limite do Couto Misto incompleto');
+    const [way] = pending.splice(i, 1);
+    ring.push(...(same(way[0], end) ? way : way.reverse()).slice(1));
+  }
+  if (!same(ring[0], ring.at(-1))) throw new Error('Limite do Couto Misto aberto');
+  return ring;
+}
+
+// Limite sul dos «pastos mistos», a faixa que ficou em Portugal. Digitalizado da
+// figura 1 de García Álvarez (2019), com um erro da ordem dos 100 m.
+const PASTOS_MISTOS_SUL = [[-7.8433, 41.876], [-7.8354, 41.8762], [-7.8301, 41.8767], [-7.824, 41.8777], [-7.8187, 41.8754], [-7.8134, 41.8791], [-7.8103, 41.8808], [-7.805, 41.8801], [-7.8024, 41.8821]];
+
+/** As duas partes do Couto Misto depois de 1864: a de Espanha e a de Portugal. */
+async function buildCoutoMisto() {
+  const [{ elements: [relation] }, concelhos] = await Promise.all([load('coutoMisto'), load('concelhos')]);
+  const polygon = (ring, id) => ({
+    type: 'Feature', properties: { id }, geometry: { type: 'Polygon', coordinates: [ring] },
+  });
+
+  // O limite do OpenHistoricalMap acaba na fronteira de 1864: é a parte espanhola.
+  const ways = relation.members.filter((m) => m.type === 'way').map((m) => m.geometry.map((p) => [p.lon, p.lat]));
+  const espanha = polygon(closeRing(ways), 'couto-espanha');
+
+  // A norte e a oeste, a faixa portuguesa é recortada pela fronteira oficial.
+  const [oeste] = PASTOS_MISTOS_SUL;
+  const faixa = polygon([
+    [oeste[0] - 0.002, 41.89], [oeste[0] - 0.002, oeste[1]], ...PASTOS_MISTOS_SUL,
+    [-7.8013, 41.8833], [-7.8013, 41.89], [oeste[0] - 0.002, 41.89],
+  ]);
+  const montalegre = concelhos.features.find((f) => f.properties.Concelho === 'MONTALEGRE');
+  const portugal = { ...intersect(collection([faixa, montalegre])), properties: { id: 'couto-portugal' } };
+
+  const result = await shape(collection([espanha, portugal]), '-filter-islands min-area=0.05km2');
+  await writeFile(new URL('couto-misto.geojson', OUT), JSON.stringify(result));
+}
+
 await mkdir(CACHE, { recursive: true });
 await mkdir(new URL('continente/', OUT), { recursive: true });
-await Promise.all([buildMainland(), buildOverseas()]);
+await Promise.all([buildMainland(), buildOverseas(), buildCoutoMisto()]);
 console.log('Dados gerados em public/data');

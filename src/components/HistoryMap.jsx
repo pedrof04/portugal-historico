@@ -56,12 +56,13 @@ export default function HistoryMap({ snapshot, previous, territories, view }) {
   const changed = previous && previous.continente !== snapshot.continente;
   const before = useGeoJson(changed ? `continente/${previous.continente}.geojson` : null);
   const overseas = useGeoJson('ultramar.geojson');
+  const couto = useGeoJson(snapshot.areas ? 'couto-misto.geojson' : null);
 
   const shapes = useMemo(
     () => new Map(overseas.data?.features.map((f) => [f.properties.id, f])),
     [overseas.data],
   );
-  const failed = mainland.error || overseas.error;
+  const failed = mainland.error || overseas.error || couto.error;
 
   return (
     <div className="map-frame">
@@ -89,6 +90,21 @@ export default function HistoryMap({ snapshot, previous, territories, view }) {
         {before.data && (
           <GeoJSON key={`antes-${before.path}`} data={before.data} style={PREVIOUS_STYLE} interactive={false} />
         )}
+
+        {snapshot.areas?.map((area) => {
+          const shape = couto.data?.features.find((f) => f.properties.id === area.id);
+          return (
+            shape && (
+              <GeoJSON key={area.id} data={shape} style={{ className: `area ${area.status}`, weight: 1.5, fillOpacity: 0.4 }}>
+                <Popup>
+                  <strong>{area.name}</strong>
+                  <br />
+                  {area.note}
+                </Popup>
+              </GeoJSON>
+            )
+          );
+        })}
 
         {snapshot.lugares?.map((lugar) => (
           <CircleMarker

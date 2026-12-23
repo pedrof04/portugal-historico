@@ -1,16 +1,26 @@
 const COUTO_MISTO = {
-  note: 'Aldeia do Couto Misto, de soberania partilhada ou indefinida. Passou para Espanha; Portugal ficou apenas com uma faixa desabitada de cerca de 350 ha.',
-  noteEn: 'Village of Couto Misto, where sovereignty was shared or undefined. It passed to Spain; Portugal kept only an uninhabited strip of about 350 ha.',
+  note: 'Aldeia do Couto Misto, de soberania partilhada ou indefinida. Passou para Espanha.',
+  noteEn: 'Village of Couto Misto, where sovereignty was shared or undefined. It passed to Spain.',
 };
 const PROMISCUOS = {
   note: 'Um dos «povos promíscuos», aldeias atravessadas pela fronteira. Ficou inteiramente em Portugal.',
   noteEn: 'One of the “promiscuous villages”, crossed by the border. It became entirely Portuguese.',
 };
 
+const COUTO_AREAS = [
+  { id: 'couto-espanha', name: 'Couto Misto: parte de Espanha', nameEn: 'Couto Misto: Spanish part', status: 'perdido',
+    note: 'Cerca de 23 km², com as três aldeias. A entrega fez-se em junho de 1868.',
+    noteEn: 'About 23 km², with the three villages. The handover took place in June 1868.' },
+  { id: 'couto-portugal', name: 'Couto Misto: parte de Portugal', nameEn: 'Couto Misto: Portuguese part', status: 'novo',
+    note: 'Os «pastos mistos», faixa desabitada que ficou em Portugal. Limite sul aproximado.',
+    noteEn: 'The “mixed pastures”, an uninhabited strip kept by Portugal. The southern limit is approximate.' },
+];
+
 // Momentos da linha do tempo.
 // `continente`: ficheiro em public/data/continente; `vista`: enquadramento inicial;
 // `lugares` (opcional): locais assinalados no mapa, com `status` novo/perdido/evento
 // e `etiqueta` (opcional), o lado em que aparece o nome.
+// `areas` (opcional): áreas de couto-misto.geojson, com os mesmos `status`.
 // A tradução inglesa está em en.js.
 export const SNAPSHOTS = [
   { year: 868, continente: '868', vista: 'continente', label: 'Presúria de Portucale',
@@ -68,6 +78,7 @@ export const SNAPSHOTS = [
     text: 'D. Pedro proclama a independência a 7 de setembro. Portugal perde a sua maior possessão e vira-se para África.' },
   { year: 1864, continente: 'atual', vista: 'raia', label: 'Demarcação da fronteira',
     text: 'O Tratado de Lisboa fixa a linha com Espanha, do Minho ao Caia. Portugal renuncia aos direitos sobre o Couto Misto, pequeno território com governo próprio, e recebe por inteiro três aldeias divididas pela fronteira. Olivença fica fora do acordo.',
+    areas: COUTO_AREAS,
     lugares: [
       { name: 'Santiago', at: [41.9089, -7.8179], status: 'perdido', ...COUTO_MISTO },
       { name: 'Rubiás', at: [41.9087, -7.8331], etiqueta: 'bottom', status: 'perdido', ...COUTO_MISTO },

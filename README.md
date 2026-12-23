@@ -42,6 +42,7 @@ Move through 33 key moments and watch the borders change: the battle of São Mam
 portugal-historico/
 ├── public/data/
 │   ├── continente/          # Mainland borders, one GeoJSON per change (generated)
+│   ├── couto-misto.geojson  # Couto Misto in 1864 (generated)
 │   └── ultramar.geojson     # Overseas shapes (generated)
 ├── scripts/build-data.mjs   # Generates public/data from open sources
 ├── src/
@@ -72,7 +73,7 @@ Other commands: `npm test` checks the data, and `npm run build:data` regenerates
 ## ⚠️ A note on historical accuracy
 
 - **Before 1297**, mainland borders are **approximations**, built by merging present-day municipalities according to which towns were held at the time. Medieval frontiers were shifting zones, not lines, and sources disagree on some dates.
-- **From 1297**, the mainland uses today's official limits, plus Olivença until 1801. The 1864 adjustments are marked by village: the outline is the same before and after, because the areas exchanged are tiny (about 2,200 ha of Couto Misto went to Spain) and no open dataset of the old limits was found.
+- **From 1297**, the mainland uses today's official limits, plus Olivença until 1801. In 1864 the map draws Couto Misto in its two parts: about 23 km² that went to Spain and a strip of about 1.5 km² kept by Portugal, whose southern limit was traced from a published map (error of around 100 m). The paper cites about 350 ha for that strip, from 19th-century surveys. The three divided villages are shown as points.
 - **Overseas**, points mark cities, forts and trading posts. Areas use modern borders and do not imply effective control of the interior. The Brazilian coastal strip is schematic. The list covers the main possessions, not all of them.
 
 ## 📚 Sources
@@ -80,6 +81,7 @@ Other commands: `npm test` checks the data, and `npm run build:data` regenerates
 - Mainland and islands: [CAOP, Direção-Geral do Território](https://www.dgterritorio.gov.pt/), via [nmota/caop_GeoJSON](https://github.com/nmota/caop_GeoJSON)
 - Olivença: Instituto Geográfico Nacional (CC BY 4.0), via [geoBoundaries](https://www.geoboundaries.org/)
 - Overseas shapes: [Natural Earth](https://www.naturalearthdata.com/) (public domain)
+- Couto Misto: [OpenHistoricalMap](https://www.openhistoricalmap.org/relation/2835764) (CC0), and the Portuguese strip traced from figure 1 of García Álvarez (2019)
 - Base map: [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
 
 **Formation of the kingdom and mainland borders**
@@ -107,17 +109,21 @@ Other commands: `npm test` checks the data, and `npm run build:data` regenerates
 - A. R. Marques, [O Convento do Carmo de Moura: uma questão de fronteira](https://doi.org/10.21747/0871164X/hist15_1a2), *História. Revista da FLUP*, 2025: Moura and Serpa, 1232–1297
 - J. García Álvarez, [El Tratado hispano-portugués de Límites de 1864 y la extinción del Couto Mixto](https://bage.age-geografia.es/ojs/index.php/bage/article/download/2798/2609), *Boletín de la AGE*, 82, 2019: 1864 border
 - J. M. Azevedo e Silva, [Mazagão. De Marrocos para a Amazónia](https://impactum-journals.uc.pt/rhsc/article/download/15463/10626/68493), *Revista de História da Sociedade e da Cultura*, 1, 2001: Morocco
-- *Encyclopaedia of Portuguese Expansion* (NOVA FCSH): [Morocco](https://eve.fcsh.unl.pt/index.php/en/node/5282), [Sena](https://eve.fcsh.unl.pt/index.php/en/node/5019), [Tete](https://eve.fcsh.unl.pt/index.php/en/node/5020)
+- Z. Biedermann, [The Portuguese Estado da Índia (Empire in Asia)](https://discovery.ucl.ac.uk/10118027/1/Biedermann%20ORE%20Estado%20da%20India%202020.pdf), *Oxford Research Encyclopedia*, 2020: Hormuz, Goa, Malacca, Malabar, Ceylon, Hooghly
+- H. Hägerdal, [Lords of the Land, Lords of the Sea](https://library.oapen.org/bitstream/20.500.12657/34566/1/408241.pdf), KITLV, 2012: Solor, Ambon, Tidore and Timor
+- J. M. Flores, [Entre bandel e colónia: o regresso dos portugueses a Hugli](https://livros.fcsh.unl.pt/cham/catalog/download/177/321/1306?inline=1), CHAM: Hooghly
+- P. Aranha, [From Meliapor to Mylapore, 1662–1749](https://www.cambridge.org/core/books/portuguese-and-lusoasian-legacies-in-southeast-asia-15112011-vol-1/from-meliapor-to-mylapore-16621749-the-portuguese-presence-in-sao-tome-between-the-qutb-shahi-conquest-and-its-incorporation-into-british-madras/AB6BDD36A8B8E274C5B090A72E8CB3DF) (abstract only): São Tomé de Meliapor
+- *Encyclopaedia of Portuguese Expansion* (NOVA FCSH): [Cannanore](https://eve.fcsh.unl.pt/en/places/cannanore), [Calicut](https://eve.fcsh.unl.pt/en/places/calicute), [Ceylon](https://eve.fcsh.unl.pt/en/places/ceylon), [Chaul](https://eve.fcsh.unl.pt/en/places/chaul), [Diu](https://eve.fcsh.unl.pt/en/places/diu), [Bombay](https://eve.fcsh.unl.pt/en/places/mumbai), [Nagasaki](https://eve.fcsh.unl.pt/en/places/city-nagasaki), [Socotra](https://eve.fcsh.unl.pt/en/places/socotra-island), [Arguin](https://eve.fcsh.unl.pt/en/places/arguin-island), [Morocco](https://eve.fcsh.unl.pt/index.php/en/node/5282), [Sena](https://eve.fcsh.unl.pt/index.php/en/node/5019), [Tete](https://eve.fcsh.unl.pt/index.php/en/node/5020)
 
-Sources still disagree on some dates: Azamor (1513 or 1514), Mazagão (1502 or 1514) and Alcácer-Ceguer and Arzila (1549–1550, or 1560). Several outposts in Asia rely only on Wikipedia.
+Sources still disagree on some dates: Azamor (1513 or 1514), Mazagão (1502 or 1514) and Alcácer-Ceguer and Arzila (1549–1550, or 1560). Also Cranganor (1661 or 1662) and the end of Solor (1636 or later). The dates for Ternate, Bahrain, Muscat, Negapatão, Quilon's first fort, Macau, and Dadra and Nagar Haveli still rely on Wikipedia and other general sources.
 
 ## 🧭 Roadmap
 
 - [x] Review the main dates against academic sources (Alentejo, Moura and Serpa, Morocco, Sena and Tete, 1864)
 - [x] Show the 1864 border adjustments
 - [x] English version of the interface
-- [ ] Review the outposts in Asia against academic sources
-- [ ] Draw the exact area of Couto Misto
+- [x] Review the outposts in Asia against academic sources (exceptions listed under Sources)
+- [x] Draw the area of Couto Misto
 
 ## 📄 License
 
