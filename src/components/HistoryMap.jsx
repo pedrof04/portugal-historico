@@ -3,14 +3,17 @@ import { CircleMarker, GeoJSON, MapContainer, Popup, TileLayer, Tooltip, useMap 
 import 'leaflet/dist/leaflet.css';
 import { formatPeriods } from '../data/territories.js';
 import useGeoJson from '../data/useGeoJson.js';
+import { useLanguage } from '../i18n.js';
 
-export const VIEWS = {
-  continente: { label: 'Continente', bounds: [[36.8, -9.7], [42.3, -6]] },
-  ilhas: { label: 'Com as ilhas', bounds: [[32, -31.5], [42.5, -6]] },
-  imperio: { label: 'Mundo', bounds: [[-36, -62], [46, 132]] },
+const BOUNDS = {
+  continente: [[36.8, -9.7], [42.3, -6]],
+  ilhas: [[32, -31.5], [42.5, -6]],
+  imperio: [[-36, -62], [46, 132]],
+  raia: [[41.76, -7.92], [41.99, -7.25]],
 };
 
-const COLORS = { mantido: '#1b7a3d', novo: '#1d5fbf', perdido: '#c0392b' };
+const LABEL_OFFSET = { right: [8, 0], top: [0, -8], bottom: [0, 8] };
+const COLORS = { mantido: '#1b7a3d', novo: '#1d5fbf', perdido: '#c0392b', evento: '#d18a00' };
 const MAINLAND_STYLE = { color: '#0b5a2a', weight: 2, fillColor: '#3fa564', fillOpacity: 0.4 };
 const PREVIOUS_STYLE = { color: '#c0392b', weight: 2, dashArray: '5 5', fill: false };
 
@@ -25,17 +28,18 @@ const territoryStyle = (status) => ({
 function FitView({ view, year }) {
   const map = useMap();
   useEffect(() => {
-    map.fitBounds(VIEWS[view].bounds, { animate: false });
+    map.fitBounds(BOUNDS[view], { animate: false });
   }, [map, view, year]);
   return null;
 }
 
 function TerritoryPopup({ territory }) {
+  const { t } = useLanguage();
   return (
     <Popup>
       <strong>{territory.name}</strong>
       <br />
-      {formatPeriods(territory.periods)}
+      {formatPeriods(territory.periods, t.since)}
       {territory.note && (
         <>
           <br />
@@ -47,6 +51,7 @@ function TerritoryPopup({ territory }) {
 }
 
 export default function HistoryMap({ snapshot, previous, territories, view }) {
+  const { t: strings } = useLanguage();
   const mainland = useGeoJson(`continente/${snapshot.continente}.geojson`);
   const changed = previous && previous.continente !== snapshot.continente;
   const before = useGeoJson(changed ? `continente/${previous.continente}.geojson` : null);
@@ -62,10 +67,10 @@ export default function HistoryMap({ snapshot, previous, territories, view }) {
     <>
       {failed && (
         <div className="error" role="alert">
-          Não foi possível carregar as fronteiras de {snapshot.year}.
+          {strings.loadError(snapshot.year)}
         </div>
       )}
-      <MapContainer className="map" bounds={VIEWS[view].bounds} zoomSnap={0.5} minZoom={1}>
+      <MapContainer className="map" bounds={BOUNDS[view]} zoomSnap={0.5} minZoom={1}>
         <FitView view={view} year={snapshot.year} />
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors | CAOP/DGT, IGN, Natural Earth'
@@ -85,24 +90,24 @@ export default function HistoryMap({ snapshot, previous, territories, view }) {
           <GeoJSON key={`antes-${before.path}`} data={before.data} style={PREVIOUS_STYLE} interactive={false} />
         )}
 
-        {snapshot.lugar && (
+        {snapshot.lugares?.map((lugar) => (
           <CircleMarker
-            key={`lugar-${snapshot.year}`}
+            key={`${snapshot.year}-${lugar.name}`}
             pane="markerPane"
-            center={snapshot.lugar.at}
+            center={lugar.at}
             radius={7}
-            pathOptions={{ color: '#fff', weight: 2, fillColor: '#d18a00', fillOpacity: 1 }}
+            pathOptions={{ color: '#fff', weight: 2, fillColor: COLORS[lugar.status], fillOpacity: 1 }}
           >
-            <Tooltip permanent direction="right" offset={[8, 0]}>
-              {snapshot.lugar.name}
+            <Tooltip permanent direction={lugar.etiqueta ?? 'right'} offset={LABEL_OFFSET[lugar.etiqueta ?? 'right']}>
+              {lugar.name}
             </Tooltip>
             <Popup>
-              <strong>{snapshot.lugar.name}</strong>
+              <strong>{lugar.name}</strong>
               <br />
-              {snapshot.label} ({snapshot.year})
+              {lugar.note ?? `${snapshot.label} (${snapshot.year})`}
             </Popup>
           </CircleMarker>
-        )}
+        ))}
 
         {territories.map((t) => {
           const shape = t.shape && shapes.get(t.shape);

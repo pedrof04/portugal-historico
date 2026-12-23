@@ -1,26 +1,29 @@
 import { useEffect, useMemo, useState } from 'react';
 import { SNAPSHOTS } from '../data/snapshots.js';
 import { territoriesAt } from '../data/territories.js';
-import HistoryMap, { VIEWS } from './HistoryMap.jsx';
+import { localizeSnapshot, localizeTerritory, useLanguage } from '../i18n.js';
+import HistoryMap from './HistoryMap.jsx';
 import Timeline from './Timeline.jsx';
 
 const PLAY_INTERVAL_MS = 4000;
-const GROUPS = [
-  ['novo', 'Novos'],
-  ['perdido', 'Perdidos'],
-  ['mantido', 'Mantidos'],
-];
+const VIEWS = ['continente', 'ilhas', 'imperio'];
+const GROUPS = ['novo', 'perdido', 'mantido'];
+const LEGEND = ['mantido', 'novo', 'perdido', 'antes'];
 
 export default function MapView() {
+  const { lang, t } = useLanguage();
   const [index, setIndex] = useState(0);
   const [view, setView] = useState(SNAPSHOTS[0].vista);
   const [playing, setPlaying] = useState(false);
 
-  const snapshot = SNAPSHOTS[index];
-  const previous = SNAPSHOTS[index - 1];
+  const snapshots = useMemo(() => SNAPSHOTS.map((s) => localizeSnapshot(s, lang)), [lang]);
+  const snapshot = snapshots[index];
+  const previous = snapshots[index - 1];
+  // Vistas próprias de um momento só aparecem nesse momento.
+  const views = VIEWS.includes(snapshot.vista) ? VIEWS : [snapshot.vista, ...VIEWS];
   const territories = useMemo(
-    () => territoriesAt(snapshot.year, previous?.year),
-    [snapshot, previous],
+    () => territoriesAt(snapshot.year, previous?.year).map((item) => localizeTerritory(item, lang)),
+    [snapshot.year, previous?.year, lang],
   );
 
   const goTo = (next) => {
@@ -53,7 +56,7 @@ export default function MapView() {
       </header>
 
       <Timeline
-        snapshots={SNAPSHOTS}
+        snapshots={snapshots}
         index={index}
         onChange={(next) => {
           setPlaying(false);
@@ -63,10 +66,10 @@ export default function MapView() {
         onTogglePlay={togglePlay}
       />
 
-      <div className="views" role="group" aria-label="Enquadramento do mapa">
-        {Object.entries(VIEWS).map(([id, { label }]) => (
+      <div className="views" role="group" aria-label={t.framing}>
+        {views.map((id) => (
           <button type="button" key={id} aria-pressed={view === id} onClick={() => setView(id)}>
-            {label}
+            {t.views[id]}
           </button>
         ))}
       </div>
@@ -74,22 +77,23 @@ export default function MapView() {
       <HistoryMap snapshot={snapshot} previous={previous} territories={territories} view={view} />
 
       <ul className="legend">
-        <li><span className="swatch mantido" /> Território português</li>
-        <li><span className="swatch novo" /> Novo no ultramar</li>
-        <li><span className="swatch perdido" /> Perdido no ultramar</li>
-        <li><span className="swatch antes" /> Fronteira continental anterior</li>
+        {LEGEND.map((id) => (
+          <li key={id}>
+            <span className={`swatch ${id}`} /> {t.legend[id]}
+          </li>
+        ))}
       </ul>
 
       {territories.length > 0 && (
         <section className="territories">
-          <h3>Fora do continente em {snapshot.year}</h3>
+          <h3>{t.outside(snapshot.year)}</h3>
           <dl>
-            {GROUPS.map(([status, title]) => {
-              const names = territories.filter((t) => t.status === status).map((t) => t.name);
+            {GROUPS.map((status) => {
+              const names = territories.filter((item) => item.status === status).map((item) => item.name);
               return (
                 names.length > 0 && (
                   <div key={status}>
-                    <dt className={status}>{title}</dt>
+                    <dt className={status}>{t.groups[status]}</dt>
                     <dd>{names.join(', ')}</dd>
                   </div>
                 )
@@ -100,9 +104,7 @@ export default function MapView() {
       )}
 
       <p className="note">
-        {snapshot.year < 1297
-          ? 'Fronteira aproximada, reconstruída a partir dos concelhos atuais. Na Idade Média os limites eram zonas instáveis, não linhas.'
-          : 'Fronteira continental baseada nos limites oficiais atuais. No ultramar, os limites são aproximados e os pontos assinalam cidades, fortalezas e feitorias.'}
+        {snapshot.year < 1297 ? t.medievalNote : t.modernNote}
       </p>
     </main>
   );

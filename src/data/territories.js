@@ -23,7 +23,7 @@ export const TERRITORIES = [
   { id: 'arguim', name: 'Arguim', at: [20.6, -16.45], periods: [[1455, 1633]], note: 'Feitoria tomada pelos holandeses.' },
   { id: 'cacheu', name: 'Cacheu', at: [12.27, -16.17], within: 'guine', periods: [[1588, 1886]] },
   { id: 'bissau', name: 'Bissau', at: [11.86, -15.58], within: 'guine', periods: [[1696, 1707], [1753, 1886]] },
-  { id: 'ziguinchor', name: 'Ziguinchor', at: [12.57, -16.27], periods: [[1645, 1888]], note: 'Cedida a França.' },
+  { id: 'ziguinchor', name: 'Ziguinchor', at: [12.57, -16.27], periods: [[1645, 1888]], note: 'Cedida a França pela convenção de 1886 e entregue em 1888.' },
   { id: 'guine', name: 'Guiné Portuguesa', at: [12, -15], shape: 'guine', periods: [[1886, 1974]], note: 'Fronteiras fixadas com França em 1886. Independência proclamada em 1973 e reconhecida em 1974.' },
   { id: 'mina', name: 'São Jorge da Mina', at: [5.08, -1.35], periods: [[1482, 1637]], note: 'Fortaleza tomada pelos holandeses.' },
   { id: 'axim', name: 'Axim', at: [4.87, -2.24], periods: [[1515, 1642]] },
@@ -37,8 +37,8 @@ export const TERRITORIES = [
   { id: 'mombaca', name: 'Mombaça', at: [-4.06, 39.68], periods: [[1593, 1698], [1728, 1729]], note: 'O Forte Jesus foi tomado pelos omanitas em 1698.' },
   { id: 'sofala', name: 'Sofala', at: [-20.15, 34.72], within: 'mocambique', periods: [[1505, 1891]] },
   { id: 'ilha-mocambique', name: 'Ilha de Moçambique', at: [-15.03, 40.73], within: 'mocambique', periods: [[1507, 1891]] },
-  { id: 'zambeze', name: 'Sena e Tete', at: [-16.16, 33.59], within: 'mocambique', periods: [[1531, 1891]] },
-  { id: 'lourenco-marques', name: 'Lourenço Marques', at: [-25.97, 32.58], within: 'mocambique', periods: [[1781, 1891]] },
+  { id: 'zambeze', name: 'Sena e Tete', at: [-16.16, 33.59], within: 'mocambique', periods: [[1561, 1891]], note: 'Documentadas desde 1561; podem ser algumas décadas mais antigas.' },
+  { id: 'lourenco-marques', name: 'Lourenço Marques', at: [-25.97, 32.58], within: 'mocambique', periods: [[1781, 1891]], note: 'Presídio fundado em 1781–1782, após a expulsão dos austríacos da baía.' },
   { id: 'mocambique', name: 'Moçambique', at: [-17.5, 36.5], shape: 'mocambique', periods: [[1891, 1975]], note: 'Limites fixados pelo tratado luso-britânico de 1891. Independente a 25 de junho de 1975.' },
   { id: 'quionga', name: 'Triângulo de Quionga', at: [-10.58, 40.5], within: 'mocambique', periods: [[1916, 1975]], note: 'Tomado à Alemanha em 1916 e atribuído a Portugal em 1919.' },
 
@@ -116,5 +116,5 @@ export function territoriesAt(year, previousYear) {
   return [...held, ...lost];
 }
 
-export const formatPeriods = (periods) =>
-  periods.map(([from, to]) => (to ? `${from}–${to}` : `desde ${from}`)).join('; ');
+export const formatPeriods = (periods, since) =>
+  periods.map(([from, to]) => (to ? `${from}–${to}` : `${since} ${from}`)).join('; ');

@@ -14,7 +14,7 @@ An interactive web map of Portugal's territorial evolution, from the **presúria
 
 ## 🗺️ What it does
 
-Move through 32 key moments and watch the borders change: the battle of São Mamede in Guimarães (1128), the Reconquista, the treaties of Badajoz (1267) and Alcanizes (1297), overseas expansion, the loss of Olivença (1801), Brazilian independence, decolonisation and the handover of Macau (1999).
+Move through 33 key moments and watch the borders change: the battle of São Mamede in Guimarães (1128), the Reconquista, the treaties of Badajoz (1267) and Alcanizes (1297), overseas expansion, the loss of Olivença (1801), Brazilian independence, the border treaty with Spain (1864), decolonisation and the handover of Macau (1999).
 
 ## ✨ Features
 
@@ -23,6 +23,7 @@ Move through 32 key moments and watch the borders change: the battle of São Mam
 - Each moment has a short historical explanation
 - Gains and losses highlighted, with the previous mainland border as a dashed line
 - Click any territory for its dates and history
+- Portuguese and English interface
 - Fully static, no backend required
 
 ## 🛠️ Tech Stack
@@ -43,10 +44,12 @@ portugal-historico/
 │   └── ultramar.geojson     # Overseas shapes (generated)
 ├── scripts/build-data.mjs   # Generates public/data from open sources
 ├── src/
+│   ├── i18n.js              # Interface strings and language choice
 │   ├── components/          # MapView, HistoryMap, Timeline
 │   └── data/
 │       ├── snapshots.js     # Timeline moments and texts
 │       ├── territories.js   # Overseas territories and their dates
+│       ├── en.js            # English translation of the texts
 │       └── useGeoJson.js    # GeoJSON loading and cache
 └── test/data.test.js        # Data consistency tests
 ```
@@ -67,7 +70,7 @@ Other commands: `npm test` checks the data, and `npm run build:data` regenerates
 ## ⚠️ A note on historical accuracy
 
 - **Before 1297**, mainland borders are **approximations**, built by merging present-day municipalities according to which towns were held at the time. Medieval frontiers were shifting zones, not lines, and sources disagree on some dates.
-- **From 1297**, the mainland uses today's official limits, plus Olivença until 1801. Small later adjustments (such as the 1864 Treaty of Lisbon and the Couto Misto) are not shown.
+- **From 1297**, the mainland uses today's official limits, plus Olivença until 1801. The 1864 adjustments are marked by village: the outline is the same before and after, because the areas exchanged are tiny (about 2,200 ha of Couto Misto went to Spain) and no open dataset of the old limits was found.
 - **Overseas**, points mark cities, forts and trading posts. Areas use modern borders and do not imply effective control of the interior. The Brazilian coastal strip is schematic. The list covers the main possessions, not all of them.
 
 ## 📚 Sources
@@ -96,13 +99,23 @@ Other commands: `npm test` checks the data, and `npm run build:data` regenerates
 - [Anglo-Portuguese Treaty of 1891](https://en.wikipedia.org/wiki/Anglo-Portuguese_Treaty_of_1891) and [Kionga Triangle](https://en.wikipedia.org/wiki/Kionga_Triangle)
 - [Independência das Colónias Portuguesas em África](https://www.infopedia.pt/$independencia-das-colonias-portuguesas-em) (Infopédia)
 
-Some dates for minor outposts (such as Safim, Mazagão, Cacheu, and Sena and Tete) have not been checked against a source yet.
+**Academic sources used to review the data**
+
+- J. Varandas, [Operações militares ao tempo de D. Sancho II: a luta pelo Alentejo (1226-1241)](https://projetos.dhlab.fcsh.unl.pt/files/original/b9ad1b13ce94b906dd3c774ff2e8753989e7b9ad.pdf), *Revista Portuguesa de História Militar*: Alentejo and eastern Algarve
+- A. R. Marques, [O Convento do Carmo de Moura: uma questão de fronteira](https://doi.org/10.21747/0871164X/hist15_1a2), *História. Revista da FLUP*, 2025: Moura and Serpa, 1232–1297
+- J. García Álvarez, [El Tratado hispano-portugués de Límites de 1864 y la extinción del Couto Mixto](https://bage.age-geografia.es/ojs/index.php/bage/article/download/2798/2609), *Boletín de la AGE*, 82, 2019: 1864 border
+- J. M. Azevedo e Silva, [Mazagão. De Marrocos para a Amazónia](https://impactum-journals.uc.pt/rhsc/article/download/15463/10626/68493), *Revista de História da Sociedade e da Cultura*, 1, 2001: Morocco
+- *Encyclopaedia of Portuguese Expansion* (NOVA FCSH): [Morocco](https://eve.fcsh.unl.pt/index.php/en/node/5282), [Sena](https://eve.fcsh.unl.pt/index.php/en/node/5019), [Tete](https://eve.fcsh.unl.pt/index.php/en/node/5020)
+
+Sources still disagree on some dates: Azamor (1513 or 1514), Mazagão (1502 or 1514) and Alcácer-Ceguer and Arzila (1549–1550, or 1560). Several outposts in Asia rely only on Wikipedia.
 
 ## 🧭 Roadmap
 
-- [ ] Review dates and borders against academic sources
-- [ ] Show the 1864 border adjustments
-- [ ] English version of the interface
+- [x] Review the main dates against academic sources (Alentejo, Moura and Serpa, Morocco, Sena and Tete, 1864)
+- [x] Show the 1864 border adjustments
+- [x] English version of the interface
+- [ ] Review the outposts in Asia against academic sources
+- [ ] Draw the exact area of Couto Misto
 
 ## 📄 License
 

@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
+import { useLanguage } from '../i18n.js';
 
 export default function Timeline({ snapshots, index, onChange, playing, onTogglePlay }) {
+  const { t } = useLanguage();
   const { year, label } = snapshots[index];
   const yearsRef = useRef(null);
 
@@ -12,19 +14,19 @@ export default function Timeline({ snapshots, index, onChange, playing, onToggle
   }, [index]);
 
   return (
-    <nav className="timeline" aria-label="Linha do tempo">
+    <nav className="timeline" aria-label={t.timeline}>
       <div className="timeline-controls">
-        <button type="button" onClick={() => onChange(index - 1)} disabled={index === 0} aria-label="Momento anterior">
+        <button type="button" onClick={() => onChange(index - 1)} disabled={index === 0} aria-label={t.previous}>
           ◀
         </button>
         <button type="button" className="play" onClick={onTogglePlay}>
-          {playing ? 'Pausar' : 'Reproduzir'}
+          {playing ? t.pause : t.play}
         </button>
         <button
           type="button"
           onClick={() => onChange(index + 1)}
           disabled={index === snapshots.length - 1}
-          aria-label="Momento seguinte"
+          aria-label={t.next}
         >
           ▶
         </button>
@@ -34,7 +36,7 @@ export default function Timeline({ snapshots, index, onChange, playing, onToggle
           max={snapshots.length - 1}
           step={1}
           value={index}
-          aria-label="Ano"
+          aria-label={t.year}
           aria-valuetext={`${year} — ${label}`}
           onChange={(e) => onChange(Number(e.target.value))}
         />

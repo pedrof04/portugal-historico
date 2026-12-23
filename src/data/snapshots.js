@@ -1,6 +1,17 @@
+const COUTO_MISTO = {
+  note: 'Aldeia do Couto Misto, de soberania partilhada ou indefinida. Passou para Espanha; Portugal ficou apenas com uma faixa desabitada de cerca de 350 ha.',
+  noteEn: 'Village of Couto Misto, where sovereignty was shared or undefined. It passed to Spain; Portugal kept only an uninhabited strip of about 350 ha.',
+};
+const PROMISCUOS = {
+  note: 'Um dos «povos promíscuos», aldeias atravessadas pela fronteira. Ficou inteiramente em Portugal.',
+  noteEn: 'One of the “promiscuous villages”, crossed by the border. It became entirely Portuguese.',
+};
+
 // Momentos da linha do tempo.
 // `continente`: ficheiro em public/data/continente; `vista`: enquadramento inicial;
-// `lugar` (opcional): local do acontecimento, assinalado no mapa.
+// `lugares` (opcional): locais assinalados no mapa, com `status` novo/perdido/evento
+// e `etiqueta` (opcional), o lado em que aparece o nome.
+// A tradução inglesa está em en.js.
 export const SNAPSHOTS = [
   { year: 868, continente: '868', vista: 'continente', label: 'Presúria de Portucale',
     text: 'Vímara Peres toma Portucale (Porto), que dará nome a Portugal, e nasce o primeiro condado, dependente do Reino das Astúrias. Ainda não é um reino. Guimarães, cujo nome vem de Vímara, será um dos seus principais centros.' },
@@ -9,7 +20,7 @@ export const SNAPSHOTS = [
   { year: 1111, continente: '1111', vista: 'continente', label: 'Perda de Santarém',
     text: 'Os Almorávidas reconquistam Santarém e a fronteira recua para a região de Coimbra, atacada em 1116 e 1117.' },
   { year: 1128, continente: '1111', vista: 'continente', label: 'Batalha de São Mamede',
-    lugar: { name: 'Guimarães', at: [41.4425, -8.2918] },
+    lugares: [{ name: 'Guimarães', at: [41.4425, -8.2918], status: 'evento' }],
     text: 'A 24 de junho, junto a Guimarães, Afonso Henriques derrota as forças da mãe, D. Teresa, e passa a governar o condado. É o primeiro passo para a independência, e por isso Guimarães é chamada «berço da nação».' },
   { year: 1139, continente: '1139', vista: 'continente', label: 'Nascimento do Reino',
     text: 'Depois da batalha de Ourique, Afonso Henriques passa a intitular-se rei. O castelo de Leiria, erguido em 1135, defende o sul. Leão reconhece o título em Zamora (1143) e o Papa em 1179.' },
@@ -30,7 +41,7 @@ export const SNAPSHOTS = [
   { year: 1267, continente: '1267', vista: 'continente', label: 'Tratado de Badajoz',
     text: 'Castela renuncia ao Algarve e o Guadiana passa a fronteira, da foz do Caia até ao mar. Portugal cede Moura, Serpa, Aroche e Aracena, a leste do rio, e também Marvão.' },
   { year: 1297, continente: '1297', vista: 'continente', label: 'Tratado de Alcanizes',
-    text: 'D. Dinis fixa a fronteira com Castela: ganha Riba-Côa, Olivença, Campo Maior e Ouguela, e Moura e Serpa já tinham regressado. É uma das fronteiras mais antigas da Europa.' },
+    text: 'D. Dinis fixa a fronteira com Castela: ganha Riba-Côa, Olivença, Campo Maior e Ouguela, e Moura e Serpa já tinham regressado em 1295. É uma das fronteiras mais antigas da Europa.' },
   { year: 1415, continente: '1297', vista: 'imperio', label: 'Conquista de Ceuta',
     text: 'A tomada de Ceuta por D. João I marca o início da expansão ultramarina portuguesa.' },
   { year: 1460, continente: '1297', vista: 'imperio', label: 'Ilhas atlânticas e costa africana',
@@ -55,6 +66,16 @@ export const SNAPSHOTS = [
     text: 'O Brasil é reino desde 1815, com a corte no Rio de Janeiro desde 1808. A Banda Oriental, atual Uruguai, é anexada como província Cisplatina.' },
   { year: 1822, continente: 'atual', vista: 'imperio', label: 'Independência do Brasil',
     text: 'D. Pedro proclama a independência a 7 de setembro. Portugal perde a sua maior possessão e vira-se para África.' },
+  { year: 1864, continente: 'atual', vista: 'raia', label: 'Demarcação da fronteira',
+    text: 'O Tratado de Lisboa fixa a linha com Espanha, do Minho ao Caia. Portugal renuncia aos direitos sobre o Couto Misto, pequeno território com governo próprio, e recebe por inteiro três aldeias divididas pela fronteira. Olivença fica fora do acordo.',
+    lugares: [
+      { name: 'Santiago', at: [41.9089, -7.8179], status: 'perdido', ...COUTO_MISTO },
+      { name: 'Rubiás', at: [41.9087, -7.8331], etiqueta: 'bottom', status: 'perdido', ...COUTO_MISTO },
+      { name: 'Meaus', at: [41.927, -7.8214], etiqueta: 'top', status: 'perdido', ...COUTO_MISTO },
+      { name: 'Soutelinho da Raia', at: [41.8289, -7.5756], etiqueta: 'bottom', status: 'novo', ...PROMISCUOS },
+      { name: 'Cambedo', at: [41.8577, -7.4919], etiqueta: 'top', status: 'novo', ...PROMISCUOS },
+      { name: 'Lama de Arcos', at: [41.8322, -7.3845], etiqueta: 'bottom', status: 'novo', ...PROMISCUOS },
+    ] },
   { year: 1891, continente: 'atual', vista: 'imperio', label: 'Fronteiras africanas',
     text: 'Após o Ultimato britânico de 1890, que pôs fim ao Mapa Cor-de-Rosa, o tratado de 1891 define no essencial Angola e Moçambique. A ocupação efetiva do interior só se completaria no século XX.' },
   { year: 1920, continente: 'atual', vista: 'imperio', label: 'Após a Grande Guerra',

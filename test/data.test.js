@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { SNAPSHOTS } from '../src/data/snapshots.js';
+import { SNAPSHOTS_EN, TERRITORIES_EN } from '../src/data/en.js';
 import { TERRITORIES, territoriesAt } from '../src/data/territories.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../public/data/${path}`, import.meta.url)));
@@ -45,4 +46,12 @@ test('integrar um posto num território maior não conta como perda', () => {
   assert.ok(!names(1891, 1822, 'perdido').some((id) => ['luanda', 'sofala', 'bissau'].includes(id)));
   assert.ok(!names(1750, 1668, 'perdido').some((id) => id.startsWith('brasil')));
   assert.ok(!names(1975, 1961, 'perdido').includes('quionga'));
+});
+
+test('tudo tem tradução inglesa', () => {
+  assert.deepEqual(Object.keys(SNAPSHOTS_EN).map(Number), SNAPSHOTS.map((s) => s.year));
+  assert.deepEqual(Object.keys(TERRITORIES_EN).sort(), TERRITORIES.map((t) => t.id).sort());
+  for (const [year, [label, text]] of Object.entries(SNAPSHOTS_EN)) assert.ok(label && text, year);
+  for (const t of TERRITORIES) assert.equal(Boolean(TERRITORIES_EN[t.id][1]), Boolean(t.note), `nota de ${t.id}`);
+  for (const l of SNAPSHOTS.flatMap((s) => s.lugares ?? [])) assert.equal(Boolean(l.noteEn), Boolean(l.note), l.name);
 });
