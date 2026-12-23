@@ -1,12 +1,16 @@
 // Momentos da linha do tempo.
-// `continente`: ficheiro em public/data/continente; `vista`: enquadramento inicial.
+// `continente`: ficheiro em public/data/continente; `vista`: enquadramento inicial;
+// `lugar` (opcional): local do acontecimento, assinalado no mapa.
 export const SNAPSHOTS = [
   { year: 868, continente: '868', vista: 'continente', label: 'Presúria de Portucale',
-    text: 'Vímara Peres toma Portucale (Porto) e funda o primeiro condado, entre os rios Minho e Douro, na dependência do Reino das Astúrias.' },
+    text: 'Vímara Peres toma Portucale (Porto), que dará nome a Portugal, e nasce o primeiro condado, dependente do Reino das Astúrias. Ainda não é um reino. Guimarães, cujo nome vem de Vímara, será um dos seus principais centros.' },
   { year: 1096, continente: '1096', vista: 'continente', label: 'Condado Portucalense',
     text: 'Afonso VI de Leão entrega o condado a Henrique de Borgonha. Lisboa e Sintra tinham sido perdidas para os Almorávidas em 1094, mas Santarém resistia como posto avançado no Tejo.' },
   { year: 1111, continente: '1111', vista: 'continente', label: 'Perda de Santarém',
     text: 'Os Almorávidas reconquistam Santarém e a fronteira recua para a região de Coimbra, atacada em 1116 e 1117.' },
+  { year: 1128, continente: '1111', vista: 'continente', label: 'Batalha de São Mamede',
+    lugar: { name: 'Guimarães', at: [41.4425, -8.2918] },
+    text: 'A 24 de junho, junto a Guimarães, Afonso Henriques derrota as forças da mãe, D. Teresa, e passa a governar o condado. É o primeiro passo para a independência, e por isso Guimarães é chamada «berço da nação».' },
   { year: 1139, continente: '1139', vista: 'continente', label: 'Nascimento do Reino',
     text: 'Depois da batalha de Ourique, Afonso Henriques passa a intitular-se rei. O castelo de Leiria, erguido em 1135, defende o sul. Leão reconhece o título em Zamora (1143) e o Papa em 1179.' },
   { year: 1147, continente: '1147', vista: 'continente', label: 'Conquista de Santarém e Lisboa',

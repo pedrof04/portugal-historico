@@ -14,7 +14,7 @@ An interactive web map of Portugal's territorial evolution, from the **presúria
 
 ## 🗺️ What it does
 
-Move through 31 key moments and watch the borders change: the Reconquista, the treaties of Badajoz (1267) and Alcanizes (1297), overseas expansion, the loss of Olivença (1801), Brazilian independence, decolonisation and the handover of Macau (1999).
+Move through 32 key moments and watch the borders change: the battle of São Mamede in Guimarães (1128), the Reconquista, the treaties of Badajoz (1267) and Alcanizes (1297), overseas expansion, the loss of Olivença (1801), Brazilian independence, decolonisation and the handover of Macau (1999).
 
 ## ✨ Features
 
@@ -81,6 +81,7 @@ Other commands: `npm test` checks the data, and `npm run build:data` regenerates
 
 - [Portugal in the Reconquista](https://en.wikipedia.org/wiki/Portugal_in_the_Reconquista)
 - [Timeline of Portuguese history (First Dynasty)](https://en.wikipedia.org/wiki/Timeline_of_Portuguese_history_(First_Dynasty)) and [(Second County)](https://en.wikipedia.org/wiki/Timeline_of_Portuguese_history_(Second_County))
+- Battle of São Mamede (1128): [Infopédia](https://www.infopedia.pt/artigos/$batalha-de-s.-mamede), [Wikipedia](https://en.wikipedia.org/wiki/Battle_of_S%C3%A3o_Mamede)
 - [Condado Portucalense](https://www.infopedia.pt/$condado-portucalense) (Infopédia)
 - [Treaty of Badajoz (1267)](https://en.wikipedia.org/wiki/Treaty_of_Badajoz_(1267))
 - Treaty of Alcanizes (1297): [Wikipedia](https://en.wikipedia.org/wiki/Treaty_of_Alca%C3%B1ices), [Hispanopedia](https://es.hispanopedia.com/wiki/Tratado_de_Alca%C3%B1ices)

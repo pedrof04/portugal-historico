@@ -85,6 +85,25 @@ export default function HistoryMap({ snapshot, previous, territories, view }) {
           <GeoJSON key={`antes-${before.path}`} data={before.data} style={PREVIOUS_STYLE} interactive={false} />
         )}
 
+        {snapshot.lugar && (
+          <CircleMarker
+            key={`lugar-${snapshot.year}`}
+            pane="markerPane"
+            center={snapshot.lugar.at}
+            radius={7}
+            pathOptions={{ color: '#fff', weight: 2, fillColor: '#d18a00', fillOpacity: 1 }}
+          >
+            <Tooltip permanent direction="right" offset={[8, 0]}>
+              {snapshot.lugar.name}
+            </Tooltip>
+            <Popup>
+              <strong>{snapshot.lugar.name}</strong>
+              <br />
+              {snapshot.label} ({snapshot.year})
+            </Popup>
+          </CircleMarker>
+        )}
+
         {territories.map((t) => {
           const shape = t.shape && shapes.get(t.shape);
           return (
