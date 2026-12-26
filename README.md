@@ -128,3 +128,9 @@ Sources still disagree on some dates: Azamor (1513 or 1514), Mazagão (1502 or 1
 ## 📄 License
 
 Released under the [MIT License](LICENSE). Made for educational purposes. Map data and tiles belong to their respective sources, listed above.
+
+---
+
+<div align="center">
+  <sub>Made by <a href="https://pedroferreira.fun">Pedro Ferreira</a></sub>
+</div>
