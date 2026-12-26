@@ -57,6 +57,9 @@ export default function App() {
           </button>
         </header>
         <MapView />
+        <footer className="credit" lang="en">
+          Made by <a href="https://pedroferreira.fun" target="_blank" rel="noopener">Pedro Ferreira</a>
+        </footer>
       </div>
     </LanguageContext.Provider>
   );

@@ -217,7 +217,7 @@ h1 {
   }
 
   .map {
-    height: clamp(420px, calc(100vh - 190px), 900px);
+    height: clamp(420px, calc(100vh - 224px), 900px);
   }
 }
 
@@ -344,6 +344,16 @@ dt.perdido { color: var(--vermelho); }
   background: var(--superficie);
   color: var(--erro);
 }
+
+.credit {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  line-height: 20px;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+.credit a { color: var(--destaque); }
 
 /* ---- Mapa ---- */
 
