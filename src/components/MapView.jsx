@@ -26,6 +26,9 @@ export default function MapView() {
     [snapshot.year, previous?.year, lang],
   );
 
+  const hasEvent = snapshot.lugares?.some((l) => l.status === 'evento');
+  const legend = hasEvent ? [...LEGEND, 'evento'] : LEGEND;
+
   const goTo = (next) => {
     setIndex(next);
     setView(SNAPSHOTS[next].vista);
@@ -78,7 +81,7 @@ export default function MapView() {
 
       <div className="details" tabIndex={0} role="region" aria-label={t.details}>
         <ul className="legend">
-          {LEGEND.map((id) => (
+          {legend.map((id) => (
             <li key={id}>
               <span className={`swatch ${id}`} /> {t.legend[id]}
             </li>
