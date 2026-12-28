@@ -14,7 +14,7 @@ An interactive web map of Portugal's territorial evolution, from the **presúria
 
 ## 🗺️ What it does
 
-Move through 33 key moments and watch the borders change: the battle of São Mamede in Guimarães (1128), the Reconquista, the treaties of Badajoz (1267) and Alcanizes (1297), overseas expansion, the loss of Olivença (1801), Brazilian independence, the border treaty with Spain (1864), decolonisation and the handover of Macau (1999).
+Move through 34 key moments and watch the borders change: the battle of São Mamede in Guimarães (1128), the Reconquista, the treaties of Badajoz (1267) and Alcanizes (1297), the battle of Aljubarrota (1385), overseas expansion, the loss of Olivença (1801), Brazilian independence, the border treaty with Spain (1864), decolonisation and the handover of Macau (1999).
 
 ## ✨ Features
 
@@ -92,6 +92,7 @@ Other commands: `npm test` checks the data, and `npm run build:data` regenerates
 - [Condado Portucalense](https://www.infopedia.pt/$condado-portucalense) (Infopédia)
 - [Treaty of Badajoz (1267)](https://en.wikipedia.org/wiki/Treaty_of_Badajoz_(1267))
 - Treaty of Alcanizes (1297): [Wikipedia](https://en.wikipedia.org/wiki/Treaty_of_Alca%C3%B1ices), [Hispanopedia](https://es.hispanopedia.com/wiki/Tratado_de_Alca%C3%B1ices)
+- Battle of Aljubarrota (1385): [Infopédia](https://www.infopedia.pt/$batalha-de-aljubarrota), [Fundação Batalha de Aljubarrota](https://www.fundacao-aljubarrota.pt/en), [Cambridge](https://www.cambridge.org/core/books/journal-of-medieval-military-history/battle-of-aljubarrota-1385-a-reassessment/DD9D456BF914EDC14AC82D65C658A4D9) (abstract only)
 - [Olivenza](https://en.wikipedia.org/wiki/Olivenza) and [Treaty of Badajoz (1801)](https://en.wikipedia.org/wiki/Treaty_of_Badajoz_(1801))
 
 **Overseas**

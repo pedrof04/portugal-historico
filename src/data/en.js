@@ -14,6 +14,7 @@ export const SNAPSHOTS_EN = {
   1249: ['End of the Reconquista', 'Afonso III takes Faro, Loulé, Albufeira, Porches and Aljezur. The Portuguese Reconquista ends, but Castile disputes the Algarve and the lands beyond the Guadiana.'],
   1267: ['Treaty of Badajoz', 'Castile gives up the Algarve and the Guadiana becomes the border, from the mouth of the Caia to the sea. Portugal cedes Moura, Serpa, Aroche and Aracena, east of the river, and also Marvão.'],
   1297: ['Treaty of Alcanizes', 'King Denis settles the border with Castile: he gains Riba-Côa, Olivença, Campo Maior and Ouguela; Moura and Serpa had returned in 1295. It is one of the oldest borders in Europe.'],
+  1385: ['Battle of Aljubarrota', 'On 14 August, at São Jorge, north of Aljubarrota, John I and Nuno Álvares Pereira defeat the army of Castile, whose king claimed the Portuguese throne. The border does not change, but independence is secured.'],
   1415: ['Conquest of Ceuta', 'The capture of Ceuta by John I marks the start of Portuguese overseas expansion.'],
   1460: ['Atlantic islands and African coast', 'By the death of Prince Henry the Navigator, Madeira and the Azores are settled, Arguin is a trading post and navigators have reached Cape Verde.'],
   1500: ['India and Brazil', 'Vasco da Gama reached India in 1498 and Pedro Álvares Cabral reached Brazil in 1500. Portugal also holds São Tomé, Elmina and several strongholds in Morocco.'],
