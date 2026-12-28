@@ -35,6 +35,7 @@ There is no linter. UI changes have to be checked in a browser.
 
 - react-leaflet's `<GeoJSON>` reads `data` only on mount. `useGeoJson` returns `path` together with `data` so that `path` can be the `key`; using the year as the key shows the previous moment's border.
 - Map colours are CSS classes in `src/index.css` (`.area`, `.ponto`, plus the status), not Leaflet options, so that they follow the theme. Leaflet applies `className` only on creation, so the status must be part of the `key`.
+- On `<CircleMarker>`, pass `className` as a prop, not inside `pathOptions`, which is applied after creation. StrictMode mounts twice in development and hides this, so check map colours in the production build (`npm run build && npm run preview`).
 - Markers in `lugares` use `pane="markerPane"`; otherwise the border polygon, which loads later, covers them.
 - The dark map is a CSS filter over the light OpenStreetMap tiles. The 257px tile size and `mix-blend-mode: normal` hide seams at fractional zoom.
 - The theme storage key (`tema`) is read both in `src/theme.js` and in an inline script in `index.html`, which prevents a flash of the wrong theme.

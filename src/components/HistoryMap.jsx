@@ -112,7 +112,8 @@ export default function HistoryMap({ snapshot, previous, territories, view }) {
             pane="markerPane"
             center={lugar.at}
             radius={7}
-            pathOptions={{ className: `ponto ${lugar.status}`, weight: 2, fillOpacity: 1 }}
+            className={`ponto ${lugar.status}`}
+            pathOptions={{ weight: 2, fillOpacity: 1 }}
           >
             <Tooltip permanent direction={lugar.etiqueta ?? 'right'} offset={LABEL_OFFSET[lugar.etiqueta ?? 'right']}>
               {lugar.name}
@@ -142,7 +143,8 @@ export default function HistoryMap({ snapshot, previous, territories, view }) {
                 key={`${t.id}-${t.status}`}
                 center={t.at}
                 radius={5}
-                pathOptions={{ className: `ponto ${t.status}`, weight: 1.5, fillOpacity: 1 }}
+                className={`ponto ${t.status}`}
+                pathOptions={{ weight: 1.5, fillOpacity: 1 }}
               >
                 <Tooltip>{t.name}</Tooltip>
                 <TerritoryPopup territory={t} />
