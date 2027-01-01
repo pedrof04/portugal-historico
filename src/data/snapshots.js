@@ -19,7 +19,7 @@ const COUTO_AREAS = [
 // Momentos da linha do tempo.
 // `continente`: ficheiro em public/data/continente; `vista`: enquadramento inicial;
 // `lugares` (opcional): locais assinalados no mapa, com `status` novo/perdido/evento
-// e `etiqueta` (opcional), o lado em que aparece o nome.
+// `etiqueta` (opcional), o lado em que aparece o nome, e `nameEn` (opcional).
 // `areas` (opcional): áreas de couto-misto.geojson, com os mesmos `status`.
 // A tradução inglesa está em en.js.
 export const SNAPSHOTS = [
@@ -73,6 +73,9 @@ export const SNAPSHOTS = [
     text: 'O Tratado de Lisboa reconhece a independência e a cedência de Ceuta. O Nordeste do Brasil foi recuperado em 1654, mas perderam-se Malaca, Ceilão e Cochim; Tânger e Bombaim foram no dote de Catarina de Bragança.' },
   { year: 1750, continente: '1297', vista: 'imperio', label: 'Tratado de Madrid',
     text: 'Portugal e Espanha substituem Tordesilhas pelo princípio da ocupação efetiva e o Brasil ganha, em traços largos, a forma atual. No Oriente, Baçaim e Chaul foram perdidas para os Maratas.' },
+  { year: 1755, continente: '1297', vista: 'continente', label: 'Terramoto de Lisboa',
+    lugares: [{ name: 'Lisboa', nameEn: 'Lisbon', at: [38.711, -9.137], status: 'evento' }],
+    text: 'A 1 de novembro, um sismo, um maremoto e um incêndio de vários dias destroem grande parte de Lisboa e atingem o Algarve. Morrem milhares de pessoas, mas as estimativas variam muito. O futuro Marquês de Pombal dirige a reconstrução. A fronteira não muda.' },
   { year: 1801, continente: 'atual', vista: 'continente', label: 'Perda de Olivença',
     text: 'Na Guerra das Laranjas, a Espanha ocupa Olivença, cedida no Tratado de Badajoz. Portugal considera a cedência nula e nunca reconheceu formalmente a soberania espanhola.' },
   { year: 1821, continente: 'atual', vista: 'imperio', label: 'Reino Unido de Portugal, Brasil e Algarves',

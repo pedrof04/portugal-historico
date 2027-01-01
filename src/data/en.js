@@ -24,6 +24,7 @@ export const SNAPSHOTS_EN = {
   1640: ['Restoration of Independence', 'John IV is acclaimed king. Ceuta stays with Spain, and the Dutch control north-eastern Brazil and Elmina. Trade with Japan had ended in 1639.'],
   1668: ['Peace with Spain', 'The Treaty of Lisbon recognises independence and the cession of Ceuta. North-eastern Brazil was recovered in 1654, but Malacca, Ceylon and Cochin were lost; Tangier and Bombay went in the dowry of Catherine of Braganza.'],
   1750: ['Treaty of Madrid', 'Portugal and Spain replace Tordesillas with the principle of effective occupation, and Brazil broadly takes its present shape. In the East, Bassein and Chaul were lost to the Marathas.'],
+  1755: ['Lisbon earthquake', 'On 1 November, an earthquake, a tsunami and a fire lasting several days destroy much of Lisbon and hit the Algarve. Thousands of people die, but estimates vary widely. The future Marquis of Pombal leads the reconstruction. The border does not change.'],
   1801: ['Loss of Olivença', 'In the War of the Oranges, Spain occupies Olivença, ceded in the Treaty of Badajoz. Portugal considers the cession void and has never formally recognised Spanish sovereignty.'],
   1821: ['United Kingdom of Portugal, Brazil and the Algarves', 'Brazil has been a kingdom since 1815, with the court in Rio de Janeiro since 1808. The Banda Oriental, today’s Uruguay, is annexed as the province of Cisplatina.'],
   1822: ['Independence of Brazil', 'Prince Pedro proclaims independence on 7 September. Portugal loses its largest possession and turns to Africa.'],

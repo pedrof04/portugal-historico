@@ -102,7 +102,7 @@ export function localizeSnapshot(snapshot, lang) {
     label,
     text,
     areas: snapshot.areas?.map((a) => ({ ...a, name: a.nameEn, note: a.noteEn })),
-    lugares: snapshot.lugares?.map((l) => ({ ...l, note: l.noteEn })),
+    lugares: snapshot.lugares?.map((l) => ({ ...l, name: l.nameEn ?? l.name, note: l.noteEn })),
   };
 }
 
